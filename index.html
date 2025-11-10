@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portal Educar+</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+
+  <style>
+
+html, body {
+  background: #000;
+  font-family: 'Lufga', sans-serif;
+  overflow: auto;
+  height: auto;
+}
+
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/Lufga-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/Lufga-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Lufga', sans-serif;
+  font-weight: 400;
+  background-color: #f4f4f4;
+  color: white;
+}
+#main-placeholder { flex: 1; }
+
+h1, h2, h3 { font-weight: 700; }
+
+/* ===== Botão com “borda” luminosa ===== */
+.btn-green{
+  position: relative;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  margin-left: 350px;
+}
+.btn-green::before{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:12px; padding:2px;
+  background: linear-gradient(180deg, #ffffff 0%, transparent 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events:none;
+}
+.btn-green:hover{ background:#fff; color:#000; }
+
+/* =========================
+   NAVBAR BASE
+   ========================= */
+.navbar{
+  position: fixed; top:0; left:0; width:100%; height:80px;
+  background: transparent;
+  z-index: 99999;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 60px;
+}
+.navbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 330px; /* <-- Altura excessiva */
+  background: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0)); /* <-- O degradê preto */
+  pointer-events: none;
+  z-index: -1;
+}
+.navbar-center{ flex:1; display:flex; justify-content:center; }
+
+.navbar-actions{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  margin-right:50px; margin-top:85px; /* posição padrão (desktop é ajustado abaixo) */
+}
+
+.logo{ display:flex; align-items:center; margin-left:120px; }
+
+/* =========================
+   MENU HORIZONTAL (desktop)
+   ========================= */
+.menu{
+  display:flex; align-items:center; gap:70px; list-style:none;
+  margin:0; padding:0; height:100%;
+  margin-top:50px; margin-left:0; position:relative;
+}
+.menu-underline{
+  position:absolute; height:3px; background:#906ff7; bottom:-7px; left:0;
+  width:0; transition:all .3s ease; border-radius:0;
+}
+.menu li{ display:flex; align-items:center; height:100%; }
+.menu-link{
+  font-size:16px; color:#fff; margin-top:45px; cursor:pointer;
+  display:flex; align-items:center; height:100%; position:relative;
+}
+.menu-link:hover{
+  color:#906ff7; text-shadow:0 0 8px rgba(234,0,255,.7); transform:scale(1.05);
+}
+
+/* =========================
+   HERO
+   ========================= */
+.hero-content{
+  position:relative; z-index:99999; margin-left:200px; top:330px;
+  padding:0 150px; max-width:1000px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  line-height: 1.1; /* <-- CORRIGIDO */
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+
+.linha1{ margin-left:10px; display:block; white-space:nowrap; }
+
+/* NÃO deixar quebrar “por trás da previdência” */
+.linha2{
+  margin-left:50px;
+  display:block;
+  white-space:nowrap;    /* <- isso impede a quebra mostrada na imagem */
+}
+
+.blur-text{ position:relative; color:#fff; z-index:1; }
+.blur-text::after{
+  content:"previdência"; position:absolute; left:0; top:14px; z-index:-1;
+  color:#9c7bff; filter: blur(5px);
+}
+
+/* mantém o estilo original do parágrafo */
+.hero-content p{
+  font-size:15px;
+  margin-bottom:12px;
+  line-height:1.5;
+  text-align:center;
+}
+
+/* move apenas o parágrafo logo abaixo do h1 */
+.hero-content h1 + p{
+  text-align: center;
+  margin-left: 10px;   /* ajuste o valor como quiser */
+}
+
+.hero {
+  position: relative;
+  background: transparent;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  /* degrade radial para sumir as bordas */
+  background: radial-gradient(circle at center,
+    rgba(0,0,0,0) 75%,   /* centro transparente */
+    rgba(0,0,0,1) 100%   /* bordas escuras */
+  );
+
+  z-index: 0;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 800px;
+  width: 20%;   /* largura da faixa escura */
+  height: 100%;
+  background: linear-gradient(to right, #000 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2; /* acima do vídeo, mas atrás do conteúdo */
+}
+
+/* vídeo com bordas transparentes */
+.hero > video.hero-media {
+  position: absolute;
+  top: 110px;
+  left: 650px;
+  width: 82.18%;
+  height: 82.18%;
+  object-fit: contain;
+  object-position: center;
+
+  /* máscara radial: centro visível, bordas transparentes */
+  -webkit-mask-image: radial-gradient(circle at center,
+    rgba(0,0,0,1) 80%,   /* centro visível */
+    rgba(0,0,0,0) 100%   /* bordas desaparecem */
+  );
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: cover;
+
+  mask-image: radial-gradient(circle at center,
+    rgba(0,0,0,1) 80%, 
+    rgba(0,0,0,0) 100%
+  );
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: cover;
+
+  z-index: -1;
+}
+
+
+.testimonial-video img{
+  position:relative; top:-90px; left:-400px; margin-bottom:-200px;
+  z-index:1; width:1200px; border-radius:10px;
+}
+
+.testimonial-text{
+  max-width:45%; position:relative; text-align:left; display:flex; flex-direction:column; gap:16px;
+  margin-top:-90px; margin-left:-1500px; z-index:1;
+}
+.testimonial-text h2{ font-size:30px; margin-bottom:10px; }
+.testimonial-text .quote{ font-style:italic; color:#ccc; margin-top:10px; }
+
+/* ===== Carrossel de vídeos ===== */
+.carousel-section{ background:#000; text-align:center; padding:60px 20px; }
+.carousel-title{ font-size:24px; margin-bottom:30px; }
+.carousel-title span{ color:#00ff88; }
+.carousel-track{ display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+.carousel-item{ flex:1 1 300px; max-width:33%; }
+.carousel-item video{
+  width:100%; height:auto; border-radius:10px; object-fit:cover;
+  box-shadow:0 0 20px rgba(0,255,136,.2);
+}
+.carousel-caption{ margin-top:10px; font-size:16px; color:#ccc; }
+
+@media (max-width:900px){
+  .carousel-item{ max-width:100%; flex:1 1 100%; }
+  .hero, .testimonial{ flex-direction:column; padding:40px 20px; }
+  .hero-content, .testimonial-text{ max-width:60%; margin-bottom:50px; z-index:99999; }
+  .video-controls{ bottom:20px; right:20px; }
+}
+
+/* =========================
+   LOGO / BOTÕES
+   ========================= */
+.logo-img{ height:85px; margin-top:55px; margin-left:-20px; cursor:pointer; }
+
+.btn-ebook{
+  display:inline-block; text-align:center; background:transparent;
+  border:2px solid #906ff7; color:#906ff7; padding:12px 40px; font-weight:700;
+  cursor:pointer; border-radius:30px; font-size:16px; transition:.3s; text-decoration:none;
+}
+.btn-ebook:hover{ background:#fff; color:#906ff7; border-color:#fff; transform:scale(1.04); }
+
+.btn-login{
+  padding:12px 32px; background: radial-gradient(circle at 30% 30%, #6b4cf6, #000);
+  color:#fff; border:none; border-radius:40px; font-size:20px; font-weight:700;
+  font-family:'Lufga', sans-serif; cursor:pointer;
+  box-shadow:0 4px 20px rgba(144,111,247,.5); transition:.3s;
+}
+.btn-login:hover{
+  transform:scale(1.05);
+  background: radial-gradient(circle at 30% 30%, #906ff7, #1a005b);
+  box-shadow:0 6px 40px rgba(144,111,247,.6);
+}
+.navbar-login-text{ 
+color:#fff; 
+font-weight:700; 
+font-size:19px;
+transition: transform 0.3s ease, text-shadow 0.3s ease; /* Adicione esta linha! */
+cursor: pointer;
+}
+
+/* REGRA CORRIGIDA PARA O HOVER */
+.navbar-login-text:hover{
+/* Remova box-shadow e use text-shadow para o brilho no texto */
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* Brilho branco no texto */
+ transform:scale(1.05);
+}
+
+/* ===== Modal ===== */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter: blur(3px);
+  display:none; justify-content:center; align-items:center; z-index:999;
+}
+.modal-content{
+  background:#fff; padding:60px; border-radius:40px; text-align:center;
+  width:600px; max-width:90%; position:relative; font-family:'Lufga', sans-serif;
+}
+.modal-content h2{ font-size:24px; color:#906ff7; font-weight:700; margin-bottom:30px; }
+.modal-content input{
+  width:100%; padding:14px; margin-bottom:20px; border:none; background:#eaf1ff;
+  border-radius:20px; font-size:16px; text-align:center;
+}
+.login-submit{
+  width:100%; padding:14px; border-radius:20px; border:2px solid #906ff7;
+  background:#fff; color:#03014c; font-weight:700; font-size:16px; cursor:pointer; transition:.3s;
+}
+.login-submit:hover{ background:#906ff7; color:#fff; }
+.forgot-link{ display:block; margin-top:15px; font-size:14px; color:#906ff7; text-decoration:none; }
+.forgot-link:hover{ text-decoration:underline; }
+.close-btn{ position:absolute; top:20px; right:25px; font-size:28px; background:none; border:none; color:#906ff7; cursor:pointer; }
+
+/* ===== User / dropdown ===== */
+.user-info{display:flex; align-items:left; gap:32px; cursor:pointer; margin-left: 500px; margin-top: 15px; }
+.avatar{ width:70px; height:70px; border-radius:50%; border:3px solid #affbfd; object-fit:cover; object-position:-50% -50%; }
+.avatar img{ width:350%; height:350%; object-fit:cover; object-position:center; }
+
+.user-details{
+  margin-left: -10px;
+  display:flex;
+    padding: 9px 28px;
+  border-radius: 999px;
+  flex-direction:column;
+  transition: transform 0.3s ease, text-shadow 0.3s ease; /* Adicione esta linha! */
+}
+.user-details:hover{
+  transform: scale(1.05);
+  background-color: #2b2b2b;
+}
+.user-name{ font-weight:700; font-size:16px; color:#fff; }
+.score-bar{ margin-top:5px; }
+.score{ font-size:14px; color:#c2b3ff; }
+.progress-bg{ background:#444; height:6px; border-radius:10px; width:180px; margin-top:4px; overflow:hidden; }
+.progress-fill{ height:100%; background:#906ff7; width:0%; transition: width 1s ease-in-out; }
+
+.user-wrapper{ position:relative; }
+.dropdown-menu{
+  position:absolute; top:55px; right:35px; background:#fff; border-radius:20px; padding:20px 40px;
+  display:flex; flex-direction:column; gap:20px; z-index:99999; box-shadow:0 10px 30px rgba(0,0,0,.2); text-align:center;
+  opacity:0; transform:translateY(-10px); pointer-events:none; transition:opacity .3s, transform .3s;
+}
+.dropdown-menu.dropdown-open{ opacity:1; transform:translateY(0); pointer-events:auto; }
+.dropdown-menu a{ color:#906ff7; font-weight:700; font-size:18px; cursor:pointer; text-decoration:none; transition: color .3s, transform .3s; }
+.dropdown-menu a:hover{ color:#010555; transform:scale(1.05); text-decoration:none; }
+.dropdown-icon{ margin-left:8px; margin-bottom:-5px; transition: transform .3s; }
+.rotate-up{ transform: rotate(180deg); }
+
+/* ===== Cards / layout ===== */
+.card-title{ font-size:24px; margin-bottom:30px; }
+.card-title span{ color:#906ff7; }
+.card-wrapper{ display:flex; justify-content:center; gap:30px; flex-wrap:wrap; }
+.finance-card{ border-radius:30px; overflow:hidden; max-width:300px; box-shadow:0 0 20px rgba(0,0,0,.4); transition: transform .2s, box-shadow .3s; will-change:transform; }
+.finance-card img{ width:100%; display:block; }
+.linha-curta{ max-width:500px; margin:0 auto; margin-left:5px; text-align:left; }
+
+/* ===== Popup flutuante ===== */
+.floating-popup{
+  position:fixed; bottom:100px; right:40px; background:#906ff7; color:#fff;
+  padding:16px 24px; border-radius:30px; font-weight:700; font-size:16px; z-index:9999;
+  box-shadow:0 8px 20px rgba(0,0,0,.3); cursor:pointer; transition: opacity .5s, transform .5s;
+}
+.floating-popup.fade-out{ opacity:0; transform:translateY(-20px); }
+@keyframes slideUp{ 0%{transform:translateY(100px); opacity:0;} 100%{transform:translateY(0); opacity:1;} }
+.floating-popup.show{ animation: slideUp .5s ease-out; }
+
+/* ===== Testimonial / containers ===== */
+.testimonial{
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-around;
+  padding:0; padding-top:0; padding-bottom:0; width:100vw;
+}
+.ead-container{ display:flex; gap:40px; align-items:flex-start; }
+.filters{ display:flex; flex-direction:column; gap:20px; width:250px; margin-top:20px; }
+.search-input{ padding:12px 20px; border-radius:30px; border:none; font-size:16px; background:#fff; color:#000; }
+.filters label{ font-size:16px; display:flex; align-items:center; gap:10px; cursor:pointer; }
+.filters input[type="checkbox"]{ accent-color:#906ff7; transform:scale(1.2); }
+
+/* ===== Grid de cursos ===== */
+.courses-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:30px; padding:32px 0; }
+.course-card{
+  background:#e1e1e1; color:#000; border-radius:20px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.1);
+  transition: transform .2s; display:flex; flex-direction:column; height:550px;
+}
+.course-card:hover{ transform:scale(1.02); }
+.course-img{ height:280px; overflow:hidden; border-radius:16px 16px 0 0; }
+.course-img img{ width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block; }
+.course-card-content{ padding:24px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+.course-card h3{ font-size:1.2rem; font-weight:700; margin-bottom:12px; }
+.course-card p{ font-size:.95rem; margin-bottom:20px; flex-grow:1; }
+.course-card button{
+  background:#906ff7; color:#fff; border:none; padding:12px 18px; border-radius:10px; font-weight:700; cursor:pointer; transition: background-color .2s;
+}
+.course-card button:hover{ background:#7c5ee0; }
+@media (max-width:1024px){ .courses-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px){ .courses-grid{ grid-template-columns:1fr; } }
+
+/* ===== Curva / imagem final ===== */
+.curve-bottom{ position:relative; width:100%; height:150px; overflow:hidden; line-height:0; margin-top:-150px; }
+.curve-bottom svg{ display:block; width:100%; height:100%; }
+#imagemFinal{
+  position:absolute; bottom:110px; left:0; width:118%; z-index:99999; left:-8%; pointer-events:none;
+}
+
+/* ===== “Comece hoje” bloco ===== */
+.start-now-container{
+  background: linear-gradient(90deg, #dcdcdc 20%, #7645d8 30%);
+  border-radius:30px; display:flex; flex-wrap:wrap; align-items:center;
+  max-width:1100px; width:100%; height:400px; overflow:hidden;
+  position:relative; top:20px; z-index:15;
+}
+.start-now-avatar{ flex:1; text-align:center; padding:10px; }
+.start-now-avatar img{ max-width:550px; height:auto; margin-top:-600px; margin-left:-10px; }
+.start-now-content{ flex:1; padding:40px; color:#fff; }
+.start-now-content h2{ font-size:32px; margin-bottom:24px; text-align:left; }
+.start-now-content h2 span{ border-bottom:2px solid #c2b3ff; }
+.start-now-content ul{ list-style:none; padding:0; margin-left:30px; margin-bottom:60px; }
+.start-now-content ul li{ margin-bottom:40px; font-size:18px; position:relative; padding-left:25px; }
+.start-now-content ul li::before{ content:"●"; position:absolute; left:0; color:#fff; font-size:14px; top:2px; }
+.btn-start{
+  background:#fff; color:#906ff7; border:none; padding:14px 32px; font-size:16px; font-weight:700; border-radius:30px;
+  margin-bottom:600px; margin-left:10px; cursor:pointer; transition:.3s;
+}
+.btn-start:hover{ background:#010555; color:#fff; transform:scale(1.04); }
+.start-now-title{
+  font-size:40px; font-weight:700; text-align:center; top:20px; color:#fff; font-family:'Lufga', sans-serif;
+  background:#010555; padding:40px 20px;
+}
+.start-now-title span{ border-bottom:3px solid #8b74f0; }
+#startNowContainer{ transform-style: preserve-3d; transition: transform .2s; will-change: transform; }
+
+/* ===== Promo cursos ===== */
+.courses-promo-section{ background:#f4f4f4; padding:80px 40px; color:#010555; font-family:'Lufga', sans-serif; z-index:2; }
+.courses-promo-container{
+  display:flex; max-width:1200px; margin:0 auto; margin-top:-50px; align-items:center; justify-content:space-between; gap:48px; flex-wrap:nowrap;
+}
+.promo-text{ flex:0 0 46%; margin-left:0; min-width:300px; }
+.promo-text h2{ font-size:38px; color:#8b74f0; font-weight:700; margin-bottom:30px; }
+.promo-text p{ font-size:15px; color:#ececec; margin-bottom:30px; max-width:420px; text-align:justify; }
+.btn-purple{ background:#906ff7; color:#fff; border:none; padding:12px 32px; font-weight:700; border-radius:30px; font-size:16px; cursor:pointer; transition:.3s; }
+.btn-purple:hover{ background:#010555; color:#f1f1f1; transform:scale(1.04); }
+.promo-images{ flex:1 0 60%; perspective:1200px; perspective-origin:center; overflow:visible; display:flex; justify-content:center; }
+.promo-img{
+  width:100%; max-width:1000px; height:auto; margin:0; will-change:transform; transition: transform .2s; transform-style: preserve-3d; position:relative; z-index:2;
+}
+
+/* ===== Floating shapes ===== */
+.floating-shapes{ position:relative; width:100%; height:0; z-index:15; }
+.hexagons-shape{ position:absolute; top:-500px; left:80px; width:250px; z-index:20; pointer-events:none; }
+.arrows-shape{ position:absolute; top:-300px; right:180px; width:100px; z-index:20; pointer-events:none; }
+.ball-shape{ position:absolute; width:150px; top:120px; left:-50px; }
+
+/* ===== Contato / FAQ ===== */
+.contact-section{
+  background:#906ff7; padding:150px 40px; color:#fff; font-family:'Lufga', sans-serif;
+  margin-bottom:-120px; margin-top:-100px; position:relative; z-index:1;
+}
+.contact-container{ display:flex; justify-content:space-between; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:50px; margin-bottom:70px; }
+.contact-text{ flex:1; min-width:300px; }
+.contact-text h2{ font-size:36px; font-weight:700; margin-top:50px; line-height:1.3; }
+.contact-text .blue{ color:#fff; } .contact-text .green{ color:#a6f0e5; } .contact-text .aqua{ color:#63f0dd; }
+.contact-text p{ font-size:19px; color:#fff; margin-top:20px; max-width:350px; }
+.contact-form{ flex:1; display:flex; flex-direction:column; gap:20px; min-width:300px; }
+.contact-form input, .contact-form textarea{
+  background:transparent; border:2px solid #fff; padding:14px 20px; border-radius:30px; font-size:16px; color:#fff; font-family:'Lufga', sans-serif;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder{ color: rgba(255,255,255,.7); }
+.contact-form textarea{ resize:vertical; min-height:120px; border-radius:20px; }
+.contact-form button{ background:#010555; color:#fff; font-weight:700; border:none; padding:14px; border-radius:30px; font-size:16px; cursor:pointer; transition:.3s; }
+.contact-form button:hover{ background:#fff; color:#010555; }
+
+.light-title{ font-weight:300; font-size:30px; display:block; margin-bottom:-45px; }
+
+.menu-link.active{ font-weight:700; font-family:'Lufga', sans-serif; text-shadow:0 0 8px rgba(255,255,255,.7); }
+.menu-link:not(.active):hover{ color:#a68fff; font-weight:600; }
+
+.faq-section{
+  background:#160f4e; border-radius:64px 64px 0 0; padding:64px 0 150px; margin-top:0; color:#f2f2f2; position:relative; z-index:2;
+}
+.faq-container{ max-width:700px; margin:0 auto; text-align:center; }
+.faq-title{ font-size:2.2rem; font-weight:700; margin-bottom:16px; }
+.faq-underline{ width:120px; height:5px; background:#906ff7; margin:24px auto 36px; border-radius:3px; }
+.faq-list{ margin-top:16px; display:flex; flex-direction:column; gap:0; }
+.faq-item{ border-bottom:2px solid #bcbdf7; }
+.faq-question{
+  background:none; border:none; outline:none; color:#fff; font-size:1.35rem; font-family:inherit; font-weight:400;
+  display:flex; justify-content:space-between; align-items:center; width:100%; padding:30px 24px; cursor:pointer; transition: background .2s;
+}
+.faq-question:hover{ background: rgba(144,111,247,.08); }
+.faq-icon{ font-size:2.2rem; color:#906ff7; font-weight:700; transition: transform .3s; display:inline-block; margin-left:16px; }
+.faq-item.open .faq-icon{ transform: rotate(45deg); }
+.faq-answer{
+  max-height:0; overflow:hidden; background:none; color:#bcbdf7; font-size:1.08rem; text-align:left; padding:0 32px; line-height:1.6;
+  transition: max-height .45s cubic-bezier(.65,.05,.36,1), padding .4s;
+}
+.faq-item.open .faq-answer{ max-height:200px; padding:0 32px 28px; }
+
+@media (max-width:700px){
+  .faq-container{ max-width:96vw; }
+  .faq-section{ border-radius:30px 30px 0 0; padding:32px 0 64px; }
+  .faq-title{ font-size:1.1rem; }
+}
+
+/* ===== Footer ===== */
+.footer-main{
+  background:#090909; color:#fff; padding:60px 40px 32px; font-family:'Lufga', Arial, sans-serif;
+  border-radius:64px 64px 0 0; margin-top:-90px; position:relative; z-index:2;
+}
+.footer-container{ display:flex; justify-content:space-between; flex-wrap:wrap; max-width:1800px; margin:0 auto 15px; gap:100px; }
+.footer-col{ min-width:40px; flex:1 1 200px; margin-bottom:20px; }
+.footer-logo{ width:280px; margin-bottom:20px; }
+.footer-address{ font-size:15px; color:#ccc; margin-bottom:10px; line-height:1.4; margin-left:10px; }
+.footer-link{ color:#9f80fa; text-decoration:underline; }
+.footer-link:hover{ color:#fff; }
+.footer-social{ margin-bottom:20px; }
+.footer-social-icon{ margin-bottom:90px; display:inline-block; margin-right:12px; vertical-align:middle; transition: transform .2s; }
+.footer-social-icon img{ width:50px; height:50px; }
+.footer-social-icon:hover{ transform:scale(1.12); }
+.footer-certificates{ margin-top:100px; display:flex; align-items:center; gap:30px; }
+.footer-certificates img{ height:100px; margin-right:14px; }
+.footer-title{ color:#906ff7; font-weight:700; font-size:24px; margin-bottom:40px; margin-top:100px; letter-spacing:.01em; }
+.footer-col ul{ display:flex; flex-direction:column; gap:30px; }
+.footer-col ul li{ margin-bottom:0; list-style:none; }
+.footer-col ul li a{ color:#fff; text-decoration:none; font-size:18px; opacity:.95; transition: color .2s; }
+.footer-col ul li a:hover{ color:#906ff7; }
+.footer-newsletter .footer-title{ color:#fff; font-weight:600; font-size:20px; margin-bottom:60px; max-width:300px; margin-left:-60px; }
+.footer-form{ display:flex; gap:20px; margin-top:-40px; margin-left:-60px; }
+.footer-form input[type="email"]{
+  border:none; border-radius:20px; padding:10px 20px; font-size:15px; width:500px; outline:none; background:#181818; color:#fff; transition: border .2s;
+}
+.footer-form input[type="email"]:focus{ border:1.5px solid #906ff7; }
+.footer-form button{
+  background:#906ff7; color:#fff; border:none; border-radius:20px; padding:10px 22px; font-weight:700; font-size:14px; cursor:pointer; transition: background .2s, color .2s;
+}
+.footer-form button:hover{ background:#fff; color:#906ff7; }
+.footer-bottom{
+  border-top:1.5px solid #181818; display:flex; justify-content:space-between; align-items:center;
+  font-size:14px; color:#d0d0d0; padding-top:26px; max-width:1400px; margin:0 auto; gap:14px;
+}
+.footer-bottom a{ color:#ccc; text-decoration:underline; }
+.footer-bottom a:hover{ color:#906ff7; }
+@media (max-width:1050px){
+  .footer-container{ gap:30px; }
+  .footer-col{ min-width:150px; flex:1 1 180px; }
+  .footer-logo{ width:170px; }
+}
+@media (max-width:850px){
+  .footer-container{ flex-direction:column; gap:25px; }
+  .footer-col{ min-width:120px; }
+  .footer-logo{ width:140px; }
+  .footer-main{ padding:40px 18px 20px; }
+  .footer-bottom{ flex-direction:column; gap:8px; font-size:12px; }
+}
+.footer-col.footer-tight{ margin-left:0 !important; margin-right:0 !important; min-width:10px; flex:1 1 90px; }
+.footer-col.footer-tight + .footer-col.footer-tight{ margin-left:5px; }
+
+/* ===== Courses bloqueados ===== */
+.blocked-course{ filter:grayscale(80%); position:relative; cursor:not-allowed; }
+.blocked-course .course-img{ position:relative; }
+.lock-overlay{ position:absolute; top:10px; right:10px; background:rgba(0,0,0,.6); border-radius:50%; padding:8px; }
+.lock-icon{ font-size:20px; color:#fff; }
+
+/* ===== Avatar ===== */
+.avatar-toolbar{
+  display:grid; grid-template-columns:repeat(2,auto); gap:15px; justify-content:center;
+  padding:20px; background:#2c2c2c; margin-bottom:300px; margin-left:260px;
+}
+.avatar-btn{
+  width:64px; height:64px; border:2px solid #8b74f0; background:transparent; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; transition:.3s;
+}
+.avatar-btn:hover{ background:#fff; transform:scale(1.08); border:transparent; }
+.avatar-btn:hover img{ filter: brightness(0) saturate(100%) invert(33%) sepia(53%) saturate(745%) hue-rotate(211deg) brightness(103%) contrast(101%); }
+.avatar-btn.active{ background:#fff; }
+.avatar-btn.active img{ filter: brightness(0) saturate(100%) invert(33%) sepia(53%) saturate(745%) hue-rotate(211deg) brightness(103%) contrast(101%); }
+.avatar-btn-large{ width:60px; height:60px; }
+.avatar-btn-montanha{ grid-column:span 2; justify-self:center; height:75px; width:150px; }
+
+.option-container{
+  display:grid; grid-template-columns:repeat(3,1fr); margin-left:-65px; margin-top:20px; gap:20px; max-width:500px;
+}
+.palette-grid{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:20px; margin-left:10px; width:220px; justify-items:center; min-height:100px;
+}
+#skinTonePaletteContainer{ visibility:hidden; opacity:0; height:auto; transition: opacity .3s; }
+#skinTonePaletteContainer.show{ visibility:visible; opacity:1; }
+
+#avatarScreen{ position:relative; }
+#captureBox{ pointer-events:none; }
+.no-print{}
+
+/* ===== Overrides: fundo preto ===== */
+body{ background:transparent !important; }
+.start-now-title{ background:transparent !important; }
+.start-now-container{ background:transparent !important; box-shadow:none !important; }
+.contact-section{ background:transparent !important; }
+.faq-section{ background:transparent !important; border-radius:0 !important; }
+.faq-underline{ background:#906ff7; }
+.btn-start:hover{ background:#222; }
+.courses-promo-section{ background:transparent !important; }
+
+/* PROCURE ISTO */
+.hero {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  top: 50px;
+  margin-bottom: -60px;
+  align-items: center;
+  padding: 120px 0 80px;
+}
+/* SUBSTITUA A REGRA ANTIGA ".hero-content" POR ESTA */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;  /* Aumentamos o espaço disponível */
+  margin-left: 220px;/* E ajustamos a margem para centralizar */
+  top: 40px;
+  padding: 0;
+}
+
+/* Fundo estrelado global */
+:root{
+  --bg-url: url('/imgs/seu-fundo-espaco.jpg');
+  --bg-opacity: .22;
+  --bg-brightness: 1;
+}
+body{ position:relative; }
+body::before{
+  content:""; 
+  position:fixed; 
+  top:0; 
+  left:0; 
+  width:100vw; 
+  height:100vh;
+  background-image:url('/BG.png'); 
+  background-repeat:repeat; 
+  background-size:auto 90vh;
+  opacity:.3; 
+  z-index:-2;  /* Fica atrás do vídeo agora */
+  pointer-events:none;
+}
+
+/* ===== Features ===== */
+.features-section{ background:transparent; padding:80px 20px; text-align:center; z-index:2; }
+.features-container{ display:flex; justify-content:center; gap:40px; flex-wrap:wrap; max-width:1200px; margin:0 auto; z-index: 1; margin-top: -60px;}
+.feature-card{
+  background:transparent; border:1px solid rgba(255,255,255,.2); border-radius:20px; padding:40px 30px; width:300px; margin-top:210px; text-align:center;
+  transition: transform .3s, box-shadow .3s;
+}
+.feature-card:hover{ transform:translateY(-10px); box-shadow:0 10px 30px rgba(144,111,247,.3); }
+.feature-icon img{ width:120px; margin-bottom:20px; }
+.feature-card h3{ font-size:22px; font-weight:700; margin-bottom:15px; }
+.feature-card p{ font-size:15px; color:#ccc; margin-bottom:20px; line-height:1.4; }
+.feature-card a{ font-weight:700; font-size:14px; color:#906ff7; text-decoration:none; }
+.feature-card a:hover{ color:#fff; }
+
+/* ===== Catálogo ===== */
+.catalog-section{ position:relative; z-index:2; margin-top:80px; margin-left:-220px; padding:40px 24px 10px; }
+.catalog-wrap{ max-width:1200px; margin:0 auto; }
+.catalog-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:80px; }
+.catalog-card{ background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.10); border-radius:24px; padding:28px 26px 22px; }
+.catalog-header{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+.catalog-icon img{ width:60px; height:60px; object-fit:contain; }
+.catalog-title{ font-size:28px; font-weight:800; letter-spacing:.2px; }
+.catalog-card--previdencia .catalog-title{ color:#a78bfa; }
+.catalog-card--previdencia .catalog-icon{ border-color: rgba(144,111,247,.45); }
+.catalog-card--financeiro .catalog-title{ color:#0791fd; }
+.catalog-card--financeiro .catalog-icon{ border-color: rgba(16,214,227,.45); }
+.catalog-card--invest .catalog-title{ color:#ff7e66; }
+.catalog-card--invest .catalog-icon{ border-color: rgba(255,126,102,.45); }
+.catalog-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+.catalog-list a{
+  color:#eaeaea; text-decoration:none; font-size:17px; display:block; padding-right:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  opacity:.95; transition: color .2s, opacity .2s;
+}
+.catalog-list a:hover{ color:#fff; opacity:1; text-decoration:underline; }
+.course-card.pulse-highlight{ outline:2px solid #906ff7; box-shadow:0 0 0 6px rgba(144,111,247,.35); transition: box-shadow .3s; }
+@media (max-width:1000px){
+  .catalog-grid{ grid-template-columns:1fr; gap:22px; }
+}
+
+/* ===== App promo ===== */
+.app-promo-section{ position:relative; z-index:2; padding:90px 24px; }
+.app-promo-wrap{
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:40px;
+}
+.app-promo-media{ display:flex; justify-content:center; }
+.app-promo-media img{
+  width:100%; max-width:950px; margin-left:-200px;
+  height:auto; display:block; user-select:none; pointer-events:none;
+}
+.app-promo-copy h2{
+  font-size:clamp(28px,5vw,45px); line-height:1.05; margin:0 0 16px; font-weight:800;
+}
+.app-highlight{ color:#8b74f0; }
+.app-promo-copy p{
+  color:#e3e3e3; opacity:.9; font-size:18px; line-height:1.6;
+  max-width:560px; margin:18px 0 28px; text-wrap:pretty;
+}
+.app-badges{ display:flex; gap:7px; flex-wrap:wrap; }
+.app-badges a{ display:inline-block; transform:translateZ(0); transition: transform .15s, filter .15s; }
+.app-badges a:hover{ transform:scale(1.03); filter:brightness(1.05); }
+.store-badge{ height:70px; width:auto; display:block; margin-left:-20px; }
+
+/* ===== Responsivo geral ===== */
+@media (max-width:950px){
+  .app-promo-wrap{ grid-template-columns:1fr; text-align:center; }
+  .app-promo-copy p{ margin-left:auto; margin-right:auto; }
+  .app-badges{ justify-content:center; }
+}
+img, video{ max-width:100%; height:auto; }
+h1{ font-size: clamp(28px, 5.2vw, 56px); line-height:1.08; }
+.hero-content p{ font-size: clamp(14px, 2.6vw, 18px); }
+
+/* ===== NAVBAR + HAMBURGUER (mobile <=1024) ===== */
+.hamburger{ display:none; background:none; border:0; width:44px; height:44px; margin-left:14px; cursor:pointer; }
+.hamburger span{ display:block; width:26px; height:3px; background:#fff; border-radius:2px; margin:5px auto; transition: transform .25s, opacity .25s; }
+
+@media (max-width:1024px){
+  .navbar{ height:64px; padding:0 16px; }
+  .logo{ margin-left:0; }
+  .logo-img{ height:48px; margin:0; }
+  .navbar-actions{ margin:0; margin-top: 80px; gap:12px; }
+  .hamburger{ display:block; }
+
+  /* fechado por padrão nesse breakpoint (o <=960 redefine tudo com !important) */
+  .navbar-center{
+    transform: translateX(100%) !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .navbar-center.open{
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .menu{ gap:18px; margin:0; flex-wrap:wrap; justify-content:center; }
+  .menu-link{ margin-top:0; font-size:18px; padding:10px 12px; }
+  .menu-underline{ display:none; }
+  .navbar::after{ height:140px; }
+}
+
+/* ===== HERO responsivo ===== */
+@media (max-width:1200px){ .hero-content{ margin-left:120px; } }
+
+/* — mobile hero maior e reposicionado — */
+@media (max-width: 900px){
+  :root{
+    --hero-mob-width: 130vw;   /* largura “virtual” da imagem (>100 para zoom) */
+    --hero-mob-scale: 1;       /* zoom extra via scale */
+    --hero-mob-x: -38vw;        /* move para os lados (negativo = esquerda) */
+    --hero-mob-y: -10vh;        /* move para cima/baixo (negativo = cima) */
+    --hero-mob-object: 50% 38%;/* recorte dentro da imagem */
+  }
+
+  .hero{
+    right:0; top:0; min-height:auto; padding:100px 0 40px;
+    margin-bottom:0; overflow:hidden;
+  }
+  .hero-content{ margin:0 16px; top:0; max-width:100%; padding:0; }
+.hero > video.hero-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1; /* agora sim fica atrás do conteúdo */
+}
+
+
+
+  .floating-shapes{ display:none; }
+}
+
+/* ===== Features responsivo ===== */
+@media (max-width:1100px){ .features-container{ gap:26px; } }
+@media (max-width:900px){ .feature-card{ width:min(420px,92vw); margin-top:30px; } }
+
+/* ===== Promo avatar responsivo ===== */
+@media (max-width:900px){
+  .courses-promo-section{ padding:48px 16px; }
+  .courses-promo-container{ flex-direction:column; gap:20px; }
+  .promo-text{ text-align:center; }
+  .promo-text h2{ font-size: clamp(24px, 5.5vw, 38px); }
+  .promo-text p{ font-size: 15px; margin-inline:auto; color:#e6e6e6; text-align: center;}
+  .promo-img{ max-width:520px; margin:0 auto; }
+}
+
+/* ===== Catálogo responsivo ===== */
+@media (max-width:1200px){ .catalog-section{ margin-top:-50px; margin-left:0; padding-inline:16px; } }
+@media (max-width:1000px){ .catalog-grid{ grid-template-columns:1fr; gap:22px; } }
+
+/* ===== EAD Grid reforços ===== */
+@media (max-width:480px){
+  .courses-grid{ gap:18px; }
+  .course-card{ height:auto; }
+  .course-card .course-img{ height:220px; }
+}
+
+/* ===== App block responsivo ===== */
+@media (max-width:1200px){ .app-promo-media img{ margin-left:0; } }
+@media (max-width:950px){
+  .app-promo-section{ padding:64px 16px; }
+  .app-promo-wrap{ grid-template-columns:1fr; gap:18px; text-align:center; }
+  .app-promo-copy p{ margin-left:auto; margin-right:auto; }
+  .app-badges{ justify-content:center; }
+  .store-badge{ height:56px; margin-left:0; }
+}
+
+/* ===== Contato + FAQ responsivo ===== */
+@media (max-width:900px){
+  .contact-section{ padding:54px 16px; margin-bottom:0x; margin-top: -20px; }
+  .contact-container{ flex-direction:column; gap:22px; }
+  .contact-text h2{ font-size:28px; margin-top:0; text-align: center; }
+  .contact-text p{ max-width:none; text-align: center; font-size: 17px; }
+  .faq-section{ padding:40px 0 64px; }
+  .faq-title{ font-size:1.4rem; }
+  .faq-question{ font-size:1.05rem; padding:18px 14px; }
+  .faq-answer{ padding:0 14px; }
+}
+
+/* ===== Footer responsivo ===== */
+@media (max-width:1050px){ .footer-container{ gap:30px; } }
+@media (max-width:850px){
+  .footer-main{ padding:40px 18px 22px; }
+  .footer-container{ flex-direction:column; gap:18px; }
+  .footer-title{ margin-top:20px; margin-bottom:20px; }
+  .footer-form{ margin:0; gap:10px; }
+  .footer-form input[type="email"]{ width:100%; }
+}
+
+/* ===== Avatar responsivo ===== */
+@media (max-width:1100px){
+  .avatar-toolbar{ margin:20px auto; grid-template-columns:repeat(4,auto); }
+  .option-container{ margin:20px auto; grid-template-columns:repeat(2,1fr); max-width:340px; }
+}
+@media (max-width:700px){
+  #avatarScreen{ padding:100px 16px !important; }
+  #captureBox{ left:50% !important; transform:translateX(-50%); top:100px !important; }
+}
+
+.hamburger{
+  position:absolute; top:10px; right:12px;
+  display:none; /* escondido por padrão */
+}
+@media (max-width:1024px){
+  .hamburger{ display:block; }
+}
+
+
+/* ----- MOBILE (<= 960px) ----- */
+@media (max-width:960px){
+  /* Ajustes rápidos */
+  :root{
+    --drawer-gutter: 28px;       /* recuo à esquerda do conteúdo do drawer */
+    --login-bottom-space: 6px;   /* espaço abaixo de “Entrar | Cadastre-se” (pode ser negativo) */
+    --menu-top-offset: -180px;   /* sobe/desce a lista do menu (negativo = sobe) */
+
+    --menu-gap: 12px;            /* espaço entre os itens do menu */
+    --menu-font: 22px;           /* tamanho da fonte dos itens */
+    --menu-item-py: 6px;         /* padding vertical (altura visual) */
+  }
+
+  /* Esconde ações do topo — elas vão para dentro do drawer */
+  .navbar > .navbar-actions{ display:none !important; }
+
+  /* Drawer branco (abre da direita) */
+  .navbar-center{
+    position: fixed !important;
+    top: 0 !important; right: 0 !important; left: auto !important;
+    height: 100vh !important; width: min(88vw, 420px) !important;
+    background: #ffffff; color: #1f1f1f;
+    box-shadow: -28px 0 60px rgba(0,0,0,.35);
+
+    display:flex !important; flex-direction:column; align-items:stretch;
+    padding: 18px 12px 24px !important;
+
+    transform: translateX(100%) !important; /* fechado */
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+
+    transition: transform .28s ease, opacity .28s ease !important;
+    z-index: 99998 !important;
+  }
+  .navbar-center.open{
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Botão “X” */
+  .drawer-close{
+    position:absolute; top:10px; left:16px;
+    background:none; border:0; cursor:pointer;
+    font-size:38px; line-height:1; color:#010555;
+  }
+
+  /* “Entrar | Cadastre-se” no topo do drawer */
+  .navbar-actions--mobile{
+    order:0;
+    display:flex !important; align-items:center; gap:14px;
+    margin: 18px 0 var(--login-bottom-space) !important;
+    padding-left: var(--drawer-gutter) !important;
+  }
+  .navbar-actions--mobile .navbar-login-text{
+    margin-left: 30px;
+    color:#5b3df5; font-weight:700; font-size:22px;
+  }
+  .navbar-actions--mobile .divider{ color:#5b3df5; opacity:.6; }
+  .navbar-actions--mobile .btn-login{
+    background:transparent; border:0; padding:0;
+    color:#5b3df5; font-weight:700; font-size:22px; box-shadow:none;
+  }
+
+  /* Mostra a lista do menu apenas dentro do drawer ABERTO */
+  .menu{ display:none !important; position:static !important; float:none !important; }
+  .navbar-center.open .menu{
+    order:1;
+    display:flex !important; flex-direction:column !important;
+    align-items:stretch !important;
+    gap: var(--menu-gap) !important;
+
+    margin:0 !important;
+    margin-top: var(--menu-top-offset) !important;   /* posição vertical dos tópicos */
+    padding-left: var(--drawer-gutter) !important;
+    padding-right: 10px !important;
+
+    height: calc(100vh - 120px);
+    overflow-y:auto;
+  }
+
+  .navbar-center.open .menu li{
+    display:block !important; height:auto !important; margin:0 !important;
+  }
+  .navbar-center.open .menu .menu-link{
+    display:block !important;
+    color:#666 !important;
+    font-size: var(--menu-font) !important;
+    line-height:1.25 !important;
+    padding: var(--menu-item-py) 10px !important;   /* altura visual do item */
+    border-radius:10px;
+    height:auto !important;
+    background: transparent;
+  }
+  .navbar-center.open .menu .menu-link.active{
+    background:#f2f2f5 !important;
+    color:#5b3df5 !important;
+    font-weight:800;
+  }
+  .menu-underline{ display:none !important; }
+
+  /* Ícone hambúrguer visível no mobile */
+  .hamburger{ display:block !important; }
+}
+
+/* Overlay atrás do drawer */
+.nav-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.55);
+  opacity:0; pointer-events:none; transition: opacity .25s ease; z-index:99997;
+}
+.nav-overlay.show{ opacity:1; pointer-events:auto; }
+
+/* Título menor no mobile */
+@media (max-width: 900px){
+  .hero-content h1{
+    /* ajuste o tamanho aqui */
+    font-size: clamp(22px, 7vw, 32px);
+    line-height: 0.62;          /* mais legível em telas pequenas */
+    margin-bottom: 24px;         /* menos espaço abaixo */
+  }
+
+  /* se usar a palavra com blur, alinhe a sombra no novo tamanho */
+  .blur-text::after{
+    top: 8px;                    /* antes estava 14px */
+    filter: blur(4px);
+  }
+}
+
+/* Largura confortável do parágrafo no desktop */
+.hero-content p{
+  max-width: 62ch;       /* ~62 caracteres por linha */
+  margin-right: auto;    /* garante alinhamento à esquerda */
+}
+
+/* No mobile, deixe mais estreito */
+@media (max-width: 900px){
+  .hero-content p{
+    max-width: 40ch;     /* ajuste aqui para mais/menos largura */
+    text-align: justify;    /* opcional: evita “rios” do justify */
+    margin-bottom: 18px; /* espaço antes do botão */
+  }
+}
+
+/* Centraliza o botão da hero no mobile */
+@media (max-width: 900px){
+  .hero-content .btn-green{
+    display: block;         /* vira bloco pra aceitar margin auto */
+    margin: 24px auto 0;    /* centraliza horizontalmente */
+    width: max-content;     /* mantém largura do conteúdo (opcional) */
+  }
+}
+
+/* ===== Features – reduzir cards no mobile ===== */
+@media (max-width: 900px){
+  .features-container{
+    gap: 16px;              /* menos espaço entre cards */
+    margin-top: -20px;       /* opcional: sobe um pouquinho a seção */
+  }
+
+  .feature-card{
+    width: min(320px, 88vw); /* antes: min(420px, 92vw) */
+    padding: 20px 18px;      /* menos padding = card menor */
+    border-radius: 16px;     /* quinas um pouco menores */
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); /* sombra mais sutil (opcional) */
+    margin-top: 20px;        /* se quiser ainda mais compacto */
+  }
+
+  .feature-icon img{ width: 80px; }  /* ícone menor */
+  .feature-card h3{ font-size: 18px; }
+  .feature-card p{ font-size: 14px; line-height: 1.45; }
+}
+
+/* Extras para telas bem pequenas */
+@media (max-width: 480px){
+  .feature-card{
+    width: min(300px, 92vw);
+    padding: 16px 14px;
+  }
+  .feature-icon img{ width: 64px; }
+}
+
+
+/* ===== Promo cursos – MOBILE (sobe a seção e aumenta o título) ===== */
+/* ===== Promo cursos – MOBILE (sobe a seção e aumenta o título) ===== */
+@media (max-width: 900px){
+  .courses-promo-section{
+    /* Sobe a seção no mobile */
+    margin-top: -80px;                /* antes: -64px – subiu mais */
+    padding: 32px 16px 48px;          /* respiro um pouco mais enxuto */
+  }
+
+  .courses-promo-container{
+    flex-direction: column;
+    gap: 16px;                        /* antes: 20px */
+    margin-top: 30px;                    /* sobrescreve os 60px do desktop */
+  }
+
+  .promo-text{
+    text-align: center;
+    max-width: 600px;                 /* limita largura do bloco de texto */
+    margin-inline: auto;
+  }
+
+  .promo-text h2{
+    /* Título maior no mobile */
+    font-size: clamp(30px, 9.8vw, 20px);  /* antes: clamp(32px, 8.5vw, 52px) */
+    line-height: 1.06;
+    margin-bottom: 30px;
+  }
+
+  .promo-text p{
+    margin-inline: auto;
+    color: #e6e6e6;
+    max-width: 32ch;                  /* encurta a linha do parágrafo */
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  .promo-img{
+    max-width: 560px;                 /* antes: 520px – um pouco maior */
+    margin: 8px auto 0;
+  }
+}
+
+
+@media (max-width: 900px){
+  .catalog-card{
+    padding: 10px 12px;
+  }
+  .catalog-title{
+    font-size: 20px;
+  }
+  .catalog-icon img{
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Esconde no desktop */
+.navbar-actions--mobile {
+  display: none !important;
+}
+
+/* Mostra apenas no mobile */
+@media (max-width: 1024px) {
+  .navbar-actions--mobile {
+    display: flex !important;
+  }
+}
+
+/* Esconde o botão de fechar no desktop */
+.drawer-close {
+  display: none !important;
+}
+
+/* Mostra apenas em telas pequenas */
+@media (max-width: 1024px) {
+  .drawer-close {
+    display: block !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero > video.hero-media {
+    position: absolute;
+    top: 75px;
+    right: -120px;
+    left: auto;
+    bottom: 0;
+    width: min(56vw, 900px);
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 80%;
+    z-index: 0;
+    pointer-events: auto;
+  }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 100; /* <-- CORRIGIDO */
+  pointer-events: none;
+}
+
+.scroll-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #000;
+  border: 2px solid #8b74f0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin: 0 auto;
+  z-index: 100; /* <-- CORRIGIDO */
+  pointer-events: auto;
+  margin-bottom: -40px;
+}
+
+/* linha roxa em degradê */
+.scroll-indicator::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2000px;  /* comprimento menor, só nas laterais */
+  height: 2px;
+  background: linear-gradient(to right, transparent, #8b74f0, transparent);
+  bottom: -20px; /* move a linha para BAIXO do botão */
+  z-index: -1;   /* garante que fique atrás da bolinha */
+}
+
+
+.scroll-btn::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  transform: rotate(45deg);
+  margin-bottom: 5px;
+}
+
+.scroll-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile: mostra a seta */
+@media (max-width: 900px) {
+  .scroll-indicator { display: block; }
+}
+
+/* Desktop: também mostra a seta */
+@media (min-width: 901px) {
+  .scroll-indicator { display: block; }
+}
+
+@media (min-width: 901px) {
+  .hero-content h1 {
+    font-size: 50px;    /* exemplo: maior que no mobile */
+    line-height: 0.8;   /* mais espaçado */
+    color: #ffffff;     /* outra cor, se quiser */
+  }
+
+  .linha1 {
+    display: block;
+    margin-left: 0;     /* reposiciona só no desktop */
+  }
+
+  .linha2 {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero-content p {
+    font-size: 18px;        /* maior no desktop */
+    color: #ffffff;            /* muda a cor só no desktop */
+    text-align: left;     /* alinhamento diferente */
+    margin-top: 20px;       /* espaço extra */
+    max-width: 120ch;        /* largura confortável */
+  }
+}
+
+/* Ajustes apenas para DESKTOP */
+@media (min-width: 901px) {
+  .hero-content .btn-green {
+    margin-left: 15px;   /* ou o valor que tu quiser */
+    font-size: 19px;      /* exemplo: maior no desktop */
+    padding: 16px 38px;   /* exemplo: mais espaçamento */
+    text-align: left;     /* alinhamento diferente */
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero-content h1 + p {
+    text-align: left !important;
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column; /* vídeo em cima, textos embaixo */
+    align-items: center;
+  }
+
+  .hero > video.hero-media {
+    position: relative;  /* deixa ele no fluxo normal */
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    z-index: 0;          /* fica acima do fundo, mas não atrapalha o texto */
+    object-fit: cover;
+    margin-left: -170px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;          /* garante que o texto fique visível */
+    margin: 16px;        /* espaço para não grudar no vídeo */
+    max-width: 90%;
+    text-align: center;
+  }
+}
+
+/* ===== Footer responsivo para MOBILE ===== */
+@media (max-width: 600px) {
+  .footer-main {
+    padding: 32px 16px 16px;   /* menos padding */
+    border-radius: 32px 32px 0 0;
+    text-align: center;        /* centraliza os textos */
+  }
+
+  .footer-container {
+    flex-direction: column;    /* coloca colunas em pilha */
+    gap: 20px;
+    align-items: center;       /* centraliza tudo */
+  }
+
+  .footer-col {
+    flex: 1 1 100%;
+    min-width: auto;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    width: 160px;              /* logo menor */
+    margin: 0 auto 20px;
+  }
+
+  .footer-title {
+    font-size: 18px;
+    margin: 20px 0 12px;
+  }
+
+  .footer-col ul {
+    gap: 14px;                 /* menos espaçamento entre links */
+  }
+
+  .footer-col ul li a {
+    font-size: 15px;
+  }
+
+  .footer-form {
+    flex-direction: column;    /* input e botão um embaixo do outro */
+    margin: 0;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .footer-form input[type="email"] {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .footer-form button {
+    width: 100%;
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .footer-certificates {
+    flex-direction: column;    /* certificados em pilha */
+    gap: 16px;
+    margin-top: 40px;
+  }Lajeado
+
+  .footer-certificates img {
+    height: 70px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;    /* copyright embaixo */
+    text-align: center;
+    font-size: 12px;
+    gap: 8px;
+    margin-top: 24px;
+  }
+}
+
+
+/* As duas linhas ganham um "espaço seguro" (padding) */
+.hero-title .linha1,
+.hero-title .linha2 {
+  padding-top: 0.2em;
+  padding-bottom: 0.2em;
+}
+
+/* A primeira linha puxa a segunda para cima */
+.hero-title .linha1 {
+  margin-bottom: -0.5em; 
+}
+
+/* A segunda linha mantém seu estilo, mas sem a margem que causava problemas */
+.hero-title .linha2 {
+  font-size: 3.8rem;
+  background: linear-gradient(to right, #a058f9, #f570bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+  margin-top: -50px;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="modal-overlay">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h2>Cadastro</h2>
+    <input type="text" placeholder="Nome completo">
+    <input type="email" placeholder="E-mail">
+    <input type="password" placeholder="Senha">
+    <button class="login-submit">Cadastrar</button>
+    <a href="#" class="forgot-link">Já tem conta? Entrar</a>
+  </div>
+</div>
+
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="/LOGO.png" alt="Logo" class="logo-img">
+    </div>
+    <div class="navbar-center" id="navMobile" aria-hidden="true">
+      <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">×</button>
+      <div class="navbar-actions navbar-actions--mobile">
+        <span class="navbar-login-text">Entrar</span>
+        <span class="divider">|</span>
+        <button class="btn-login" type="button">Cadastre-se</button>
+      </div>
+      <ul class="menu" role="menu">
+        <li class="menu-link active" role="menuitem">Home</li>
+        <li class="menu-link" role="menuitem">Cursos</li>
+        <li class="menu-link" role="menuitem">Club</li>
+        <li class="menu-link" role="menuitem">GamePrev</li>
+      </ul>
+    </div>
+    <button class="hamburger" id="burger" aria-label="Abrir menu"
+            aria-controls="navMobile" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar-actions">
+      <span class="navbar-login-text">Entrar</span>
+      <button class="btn-login">Cadastre-se</button>
+    </div>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-media" id="heroVideo" autoplay muted loop playsinline>
+    <source src="/HERO.MOV" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+  <div class="hero-content">
+<h1 class="hero-title">
+  <span class="linha1">Descubra o universo</span><br>
+  <span class="linha2">por trás da previdência</span>
+</h1>
+    <p>Expandindo suas habilidades em finanças pessoais e planejamento futuro, oferecemos cursos à distância com conteúdos atualizados, flexíveis e interativos.</p>
+    <br>
+    <button class="btn-green">Acesse agora</button>
+  </div>
+
+<div class="scroll-indicator">
+  <a href=".features-container" class="scroll-btn">
+  </a>
+</div>
+
+</section>
+
+
+
+<section class="features-section">
+  <div class="features-container">
+    
+    <!-- CARD 1 -->
+    <div class="feature-card">
+      <div class="feature-icon">
+        <img src="/ICON_PEOPLE2.png" alt="Área do Aluno" />
+      </div>
+      <h3>ÁREA DO ALUNO</h3>
+      <p>Plataforma que oferece recursos e funcionalidades para facilitar sua experiência na UniAbrapp.</p>
+      <a href="#">Saiba mais →</a>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="feature-card">
+      <div class="feature-icon">
+        <img src="/ICON_PLAY2.png" alt="Cursos EAD" />
+      </div>
+      <h3>CURSOS EAD</h3>
+      <p>Flexibilidade total com conteúdos disponíveis a qualquer hora.</p>
+      <a href="#">Saiba mais →</a>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="feature-card">
+      <div class="feature-icon">
+        <img src="/ICON_CERIFICATE2.png" alt="Certificado" />
+      </div>
+      <h3>CERTIFICADO</h3>
+      <p>Receba seu certificado digital ao final do curso.</p>
+      <a href="#">Saiba mais →</a>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ELEMENTOS GRÁFICOS SOBRE O BLOCO AZUL -->
+  <div class="floating-shapes">
+    <img src="/hexagonos.png" alt="Hexágonos" class="hexagons-shape">
+    <img src="/setas.png" alt="Setas" class="arrows-shape">
+    <img src="/BALL.png" alt="Bola" class="ball-shape" id="ballShape">
+  </div>
+
+  <section class="courses-promo-section">
+    <div class="courses-promo-container">
+      <div class="promo-text">
+        <h2>Crie seu avatar e gere<br> <span>sua identidade digital.</span></h2>
+        <p>Dê vida ao seu perfil com nosso criador de avatares. Personalize olhos, cabelo, roupas e cores em poucos cliques, veja tudo em tempo real e salve para usar no site.</p>
+        <button class="btn-purple" id="btnConhecaCursos">Conheça nossos cursos</button>
+      </div>
+      <div class="promo-images">
+        <img src="/Criação_De_Avatar.png" alt="Curso 1" class="promo-img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="catalogCursos">
+  <div class="catalog-wrap">
+    <div class="catalog-grid">
+
+      <!-- COLUNA 1 — PREVIDÊNCIA -->
+      <article class="catalog-card catalog-card--previdencia">
+        <div class="catalog-header">
+          <!-- Troque o src pelo seu ícone -->
+          <div class="catalog-icon">
+            <img src="/icons/ICON_PREV.png" alt="Ícone Previdência">
+          </div>
+          <h3 class="catalog-title">Previdência</h3>
+        </div>
+        <ul class="catalog-list">
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Previdência na Prática</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Tributação Descomplicada (Regime…)</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Benefícios & Portabilidade: do Acesso ao…</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Investimentos e ALM para EFPC</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Governança & Compliance em Previdência…</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Atuária para Não Atuários</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-previdencia-pratica">Engajamento do Participante e Educação…</a></li>
+        </ul>
+      </article>
+
+      <!-- COLUNA 2 — FINANCEIRO -->
+      <article class="catalog-card catalog-card--financeiro">
+        <div class="catalog-header">
+          <!-- Troque o src pelo seu ícone -->
+          <div class="catalog-icon">
+            <img src="/icons/ICON_FINAN.png" alt="Ícone Financeiro">
+          </div>
+          <h3 class="catalog-title">Financeiro</h3>
+        </div>
+        <ul class="catalog-list">
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Tesouraria & Fluxo de Caixa na Prática</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Orçamento, Forecast e Controle de Custos</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Fechamento Contábil e Demonstrações</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">KPIs Financeiros e Análise de Desempenho</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Compliance Financeiro e Controles Internos</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Precificação, Margem e Ponto de Equilíbrio</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-educacao-financeira">Gestão de Riscos Financeiros e Auditoria</a></li>
+        </ul>
+      </article>
+
+      <!-- COLUNA 3 — INVESTIMENTOS -->
+      <article class="catalog-card catalog-card--invest">
+        <div class="catalog-header">
+          <!-- Troque o src pelo seu ícone -->
+          <div class="catalog-icon">
+            <img src="/icons/ICON_INVEST.png" alt="Ícone Investimentos">
+          </div>
+          <h3 class="catalog-title">Investimentos</h3>
+        </div>
+        <ul class="catalog-list">
+          <li><a href="#" class="catalog-link" data-target="course-intro-investimentos">Fundamentos de Renda Fixa e Marcação a…</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-intro-investimentos">Renda Variável: Análise Fundamentalista e…</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-intro-investimentos">Alocação de Ativos e Diversificação</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-intro-investimentos">Derivativos e Estratégias de Hedge</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-esg-essencial">Avaliação de Fundos: Benchmark, Risco e…</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-esg-essencial">ESG & Investimento Responsável</a></li>
+          <li><a href="#" class="catalog-link" data-target="course-esg-essencial">Política de Investimentos e Governança de…</a></li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="app-promo-section">
+  <div class="app-promo-wrap">
+
+    <!-- IMAGEM GRANDE DA ESQUERDA (substitua o src abaixo) -->
+    <div class="app-promo-media">
+      <img src="/ChatGPT-Image-13-de-ago.png" alt="Mockup do app Educar+" />
+      <!-- dica: use PNG/SVG com fundo transparente -->
+    </div>
+
+    <!-- TEXTO + BADGES -->
+    <div class="app-promo-copy">
+      <h2>
+        Baixe o app <span class="app-highlight">Educar+</span><br/>
+        e acelere sua jornada.
+      </h2>
+      <p>
+        Tenha cursos, trilhas e conteúdos exclusivos sempre à mão. Salve seu progresso e garanta seus certificados.
+        Baixe agora na loja do seu celular.
+      </p>
+
+      <div class="app-badges">
+        <!-- BOTÃO GOOGLE PLAY (troque o src) -->
+        <a href="#" aria-label="Disponível no Google Play">
+          <img class="store-badge" src="/icons/gp.png" alt="Disponível no Google Play">
+        </a>
+
+        <!-- BOTÃO APP STORE (troque o src) -->
+        <a href="#" aria-label="Disponível na App Store">
+          <img class="store-badge" src="/icons/ap.png" alt="Disponível na App Store">
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <section class="contact-section" id="contactSection">
+    <div class="contact-container">
+      <div class="contact-text">
+        <h2>
+          <span class="light-title">Dê o primeiro passo</span><br>
+          <strong>rumo ao<br><span class="blue">seu <span class="green">novo <span class="aqua">futuro</span></span></span>.</strong>
+        </h2>
+        <p><strong>Entre em contato</strong> e descubra ainda mais sobre nossos cursos.</p>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="email" placeholder="E-mail" required>
+        <textarea placeholder="Mensagem" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faqSection">
+    <div class="faq-container">
+      <h2 class="faq-title">
+        FICOU COM ALGUMA DÚVIDA?<br>
+        PODEMOS TE AJUDAR!
+      </h2>
+      <div class="faq-underline"></div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Como funciona os pontos da plataforma Educar+?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Você acumula pontos participando de atividades e pode trocar por brindes incríveis na plataforma!
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Existem conteúdos gratuitos na plataforma?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Sim, temos diversos cursos e conteúdos gratuitos para você começar agora mesmo.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Os cursos são certificados?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Todos os cursos oferecem certificado digital ao final do seu aprendizado.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Como receberei meus brindes?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Ao atingir a pontuação necessária, basta resgatar pelo site e enviaremos para seu endereço!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AVATAR SCREEN FORA DO POPUP -->
+  <section id="avatarScreen" style="display: none; background-color: #2c2c2c; color: white; min-height: 100vh; padding: 120px 40px;">
+  </section>
+
+  <!-- PÁGINA EAD CURSOS -->
+  <section id="eadPage" style="display: none; min-height: 100vh; padding: 120px 40px; background-color: #1c1c1c; color: white;">
+    <div class="ead-container">
+      <div class="filters">
+        <input type="text" placeholder="Procure aqui o curso desejado..." class="search-input" />
+        <label><input type="checkbox"> Financeiro</label>
+        <label><input type="checkbox"> Previdência</label>
+        <label><input type="checkbox"> ESG</label>
+        <label><input type="checkbox"> Gratuitos</label>
+      </div>
+<div class="courses-grid">
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_inovação.png" alt="Curso +Futuro" />
+    </div>
+    <div class="course-card-content">
+      <h3>+Futuro</h3>
+      <p>Descubra como complementar sua aposentadoria desde hoje.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_financeiro.png" alt="Curso Educação Financeira" />
+    </div>
+    <div class="course-card-content">
+      <h3>Educação Financeira</h3>
+      <p>Aprenda a organizar seu dinheiro e investir com consciência.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_previdência.png" alt="Curso Previdência na Prática" />
+    </div>
+    <div class="course-card-content">
+      <h3>Previdência na Prática</h3>
+      <p>Simule, planeje e entenda a aposentadoria complementar.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_institucional.png" alt="Curso Planejamento de Vida" />
+    </div>
+    <div class="course-card-content">
+      <h3>Planejamento de Vida</h3>
+      <p>Construa objetivos de longo prazo com segurança financeira.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <!-- NOVOS CARDS ADICIONADOS -->
+
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_financeiro.png" alt="Curso ESG Essencial" />
+    </div>
+    <div class="course-card-content">
+      <h3>ESG Essencial</h3>
+      <p>Conheça os pilares ambientais, sociais e de governança.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <div class="course-card">
+    <div class="course-img">
+      <img src="/curso_inovação.png" alt="Curso Empreendedorismo Sustentável" />
+    </div>
+    <div class="course-card-content">
+      <h3>Empreendedorismo Sustentável</h3>
+      <p>Aprenda a criar projetos com impacto positivo e sustentável.</p>
+      <button>INSCREVER-SE</button>
+    </div>
+  </div>
+
+  <div class="course-card blocked-course" id="lockedCourse">
+    <div class="course-img">
+      <img src="/curso_financeiro.png" alt="Curso Introdução aos Investimentos" />
+      <div class="lock-overlay">
+        <span class="lock-icon">🔒</span>
+      </div>
+    </div>
+    <div class="course-card-content">
+      <h3>Introdução aos Investimentos</h3>
+      <p>Descubra os primeiros passos para investir com segurança.</p>
+      <button disabled>INSCREVER-SE</button>
+    </div>
+  </div>
+</div>
+
+  </section>
+
+  <!-- POPUP DE PONTOS -->
+  <div id="popup" class="floating-popup" style="display: none;">
+    <span id="popupMessage">+20 pontos!</span>
+  </div>
+
+<!-- MODAL DE LOGIN -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h2>Login</h2>
+    <input type="email" placeholder="E-mail">
+    <input type="password" placeholder="Senha">
+    <button class="login-submit" id="btnLoginSubmit">Entrar</button>
+    <a href="#" class="forgot-link">Esqueceu a senha?</a>
+  </div>
+</div>
+
+<!-- MODAL DE CADASTRO -->
+<div class="modal-overlay" id="cadastroModal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h2>Cadastro</h2>
+    <input type="text" placeholder="Nome completo">
+    <input type="email" placeholder="E-mail">
+    <input type="password" placeholder="Senha">
+    <button class="login-submit">Cadastrar</button>
+    <a href="#" class="forgot-link">Já tem conta? Entrar</a>
+  </div>
+</div>
+
+</div>
+<footer class="footer-main">
+
+  <!-- FOOTER FINAL E ÚNICO -->
+  <footer class="footer-main">
+    <div class="footer-container">
+      <div class="footer-col">
+        <img src="/LOGO_FBPC.png" alt="Logo Fundação Banrisul" class="footer-logo">
+        <div class="footer-address">
+          Rua Siqueira Campos, 736 –<br>
+          Centro Histórico – 90010 000<br>
+          Porto Alegre – RS | <a href="#" class="footer-link">Ver mapa</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="footer-social-icon"><img src="/icon_instagram.png" alt="Instagram"></a>
+          <a href="#" class="footer-social-icon"><img src="/icon_facebook.png" alt="Facebook"></a>
+          <a href="#" class="footer-social-icon"><img src="/icon_wpp.png" alt="Whatsapp"></a>
+        </div>
+        <div class="footer-certificates">
+          <img src="/logo_SELO.png" alt="Certificados" style="height:100px;margin-right:10px;">
+          <img src="/logo_GPTW.png" alt="Great Place To Work" style="height:120px;margin-right:10px;">
+          <img src="/logo_PREVIC.png" alt="Previc" style="height:80px;">
+        </div>
+      </div>
+      <div class="footer-col footer-tight">
+        <div class="footer-title">Cursos</div>
+        <ul>
+          <li><a href="#">Previdência</a></li>
+          <li><a href="#">Financeiro</a></li>
+          <li><a href="#">ESG</a></li>
+          <li><a href="#">Gratuitos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-tight">
+        <div class="footer-title">FB Shop</div>
+        <ul>
+          <li><a href="#">Resgatar</a></li>
+          <li><a href="#">Produtos</a></li>
+          <li><a href="#">ESG</a></li>
+          <li><a href="#">Gratuitos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-tight">
+        <div class="footer-title">Avatar</div>
+        <ul>
+          <li><a href="#">Previdência</a></li>
+          <li><a href="#">Financeiro</a></li>
+          <li><a href="#">ESG</a></li>
+          <li><a href="#">Gratuitos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <div class="footer-title">Receba todas as atualizações dos cursos em tempo real.</div>
+        <form class="footer-form">
+          <input type="email" placeholder="Digite seu e-mail" required>
+          <button type="submit">ENVIAR</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>2025 - Fundação Banrisul de Previdência Complementar</span>
+      <span><a href="https://www.fbss.org.br/v2025/politicaprivacidade.aspx#!" class="footer-link">Política de Privacidade</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.querySelector(".modal-overlay");
+    const openButtons = document.querySelectorAll(".btn-login"); // todos os botões "Cadastre-se"
+    const closeBtn = document.querySelector(".close-btn");
+
+    // Abrir modal
+    openButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+      });
+    });
+
+    // Fechar modal no botão "X"
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    // Fechar modal clicando fora do conteúdo
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.querySelector(".modal-overlay");
+    const closeBtn = document.querySelector(".close-btn");
+    const entrarBtns = document.querySelectorAll(".navbar-login-text"); // "Entrar"
+    const cadastrarBtns = document.querySelectorAll(".btn-login"); // "Cadastre-se"
+    const modalTitle = modal.querySelector("h2");
+    const inputs = modal.querySelectorAll("input");
+    const submitBtn = modal.querySelector(".login-submit");
+
+    // Abrir como LOGIN
+    entrarBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalTitle.textContent = "Login";
+        inputs[0].style.display = "none"; // esconder "Nome completo"
+        inputs[1].placeholder = "E-mail";
+        inputs[2].placeholder = "Senha";
+        submitBtn.textContent = "Entrar";
+      });
+    });
+
+    // Abrir como CADASTRO
+    cadastrarBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalTitle.textContent = "Cadastro";
+        inputs[0].style.display = "block"; // mostrar "Nome completo"
+        inputs[0].placeholder = "Nome completo";
+        inputs[1].placeholder = "E-mail";
+        inputs[2].placeholder = "Senha";
+        submitBtn.textContent = "Cadastrar";
+      });
+    });
+
+    // Fechar modal no "X"
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    // Fechar modal clicando fora
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    // Ação ao clicar no botão da modal
+    submitBtn.addEventListener("click", () => {
+      modal.style.display = "none"; // fecha modal
+      document.querySelectorAll(".navbar-login-text, .btn-login").forEach(el => {
+        el.style.display = "none"; // esconde os botões
+      });
+    });
+  });
+</script>
+
+<script>
+  // Logout
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "logoutBtn") {
+      userWrapper.remove();
+      navbarActions.style.display = "flex";
+    }
+  });
+</script>
+
+
+
+</body>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const navbarActions = document.querySelector(".navbar-actions");
+    const userInfo = document.querySelector(".user-info"); // teu bloco do usuário logado
+    const logoutBtn = document.querySelector(".dropdown-menu a"); // botão "Sair"
+
+    // Garantir estado inicial (mostrar login/cadastro, esconder user-info)
+    if (userInfo) userInfo.style.display = "none";
+
+    // Simulação de login
+    document.querySelectorAll(".navbar-login-text, .btn-login").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navbarActions.style.display = "none";
+        if (userInfo) userInfo.style.display = "flex";
+      });
+    });
+
+    // Ação de logout ("Sair")
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        if (userInfo) userInfo.style.display = "none";
+        navbarActions.style.display = "flex";
+      });
+    }
+  });
+</script>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // ===== VARIÁVEIS DE CONTROLE =====
+  let userLoggedIn = false;
+  let score = 0;
+  let popupInterval;
+
+// Linha 1546
+  // ===== ELEMENTOS DOM =====
+  const modal = document.getElementById('loginModal');
+  const loginButton = document.querySelector('.btn-login');
+  const loginSubmit = document.querySelector('.login-submit');
+  const menu = document.querySelector('.menu');
+  const startNow = document.getElementById('startNowContainer');
+  const logo = document.querySelector(".logo-img");
+  
+  // [CORRIGIDO] Variável para o span 'Entrar' no desktop
+  const loginText = document.querySelector('.navbar-actions > .navbar-login-text'); 
+  
+const menuLinks = document.querySelectorAll(".menu-link");
+function clearMenuSelection() {
+  menuLinks.forEach(link => {
+    link.classList.remove("active");
+  });
+}
+
+menuLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const page = link.getAttribute("data-page");
+
+    clearMenuSelection();
+    link.classList.add("active");
+
+    switch (page) {
+      case "home":
+        hideAllPages();
+        document.querySelector(".hero").style.display = "flex";
+        document.querySelector(".testimonial").style.display = "flex";
+        document.querySelector(".unabrapp-section").style.display = "block";
+        document.querySelector(".start-now-title").style.display = "block";
+        document.querySelector(".courses-promo-section").style.display = "block";
+        document.getElementById("ballShape").style.display = "block";
+        document.getElementById("contactSection").style.display = "block";
+        document.getElementById("faqSection").style.display = "block";
+        break;
+
+      case "cursos":
+        hideAllPages();
+        document.getElementById("eadPage").style.display = "block";
+        break;
+
+      case "club":
+        hideAllPages();
+        document.getElementById("clubPage").style.display = "block";
+        break;
+
+      case "gameprev":
+        hideAllPages();
+        document.getElementById("gameprevPage").style.display = "block";
+        break;
+    }
+  });
+});
+
+
+
+  // Linha 1621
+// ...
+
+  // ===== MODAL LOGIN: ABRIR/FECHAR =====
+  function toggleModal() {
+    modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
+  }
+  window.toggleModal = toggleModal;
+  window.closeModal = function () {
+    modal.style.display = 'none';
+  }
+
+// Linha 1629 (Ajustado)
+  // Ativa o listener para 'Cadastre-se' (botão)
+  if (loginButton) {
+    loginButton.addEventListener('click', toggleModal);
+  }
+
+  // Ativa o listener para 'Entrar' (span)
+  if (loginText) {
+    loginText.addEventListener('click', toggleModal); 
+  }
+
+  if (loginSubmit) {
+    loginSubmit.addEventListener('click', loginUser);
+  }
+
+  // Fecha modal ao clicar fora do conteúdo
+  window.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+  // Fecha modal com ESC
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      modal.style.display = 'none';
+    }
+  });
+
+  // ===== LOGIN USER (adiciona usuário no menu e ativa popups) =====
+  function loginUser() {
+    modal.style.display = 'none';
+    userLoggedIn = true;
+
+    removeLoginAndUserItems();
+
+    // Cria novo card do usuário logado
+    const userCard = document.createElement('li');
+    userCard.innerHTML = `
+      <div class="user-wrapper">
+        <div class="user-info" onclick="toggleDropdown()">
+          <img src="/FOTO_AVATAR.jpg" alt="Avatar" class="avatar" />
+          <div class="user-details">
+            <div class="user-name">
+              Gabriel Dorgan
+              <svg class="dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9L12 15L18 9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="score-bar">
+              <span class="score">0 / 20.000</span>
+              <div class="progress-bg">
+                <div class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="#">Perfil</a>
+          <a href="#" onclick="goToAvatar()">Avatar</a>
+          <a href="#">Meus Cursos</a>
+          <a href="#" onclick="logout()">Sair</a>
+        </div>
+      </div>
+    `;
+    menu.appendChild(userCard);
+
+    // Popups de pontos a cada 10s
+    if (popupInterval) clearInterval(popupInterval);
+    popupInterval = setInterval(showPopup, 10000);
+  }
+
+  // ===== REMOVE BOTÕES DE LOGIN/USER NO MENU =====
+  function removeLoginAndUserItems() {
+    // Remove usuário logado
+    const userWrapper = document.querySelector(".user-wrapper");
+    if (userWrapper) {
+      const userItem = userWrapper.closest("li");
+      if (userItem) menu.removeChild(userItem);
+    }
+    // Remove qualquer botão de login duplicado
+    const existingLoginButtons = menu.querySelectorAll(".btn-login");
+    existingLoginButtons.forEach(btn => {
+      const parentLi = btn.closest("li");
+      if (parentLi) {
+        menu.removeChild(parentLi);
+      }
+    });
+  }
+
+  // ===== LOGOUT FUNCIONALIDADE =====
+  window.logout = () => {
+    userLoggedIn = false;
+    removeLoginAndUserItems();
+    // Adiciona botão de login novamente
+const loginLi = document.createElement("li");
+menu.appendChild(loginLi);
+const newLoginButton = loginLi.querySelector('.btn-login');
+if (newLoginButton) {
+  newLoginButton.addEventListener('click', toggleModal);
+}
+
+    // Redireciona para a tela inicial
+    if (logo) logo.click();
+  };
+
+  // ===== DROPDOWN PERFIL USUÁRIO =====
+  window.toggleDropdown = () => {
+    const menu = document.getElementById("dropdownMenu");
+    const icon = document.querySelector(".dropdown-icon");
+    menu.classList.toggle("dropdown-open");
+    icon.classList.toggle("rotate-up");
+  };
+
+  window.closeDropdown = () => {
+  const menu = document.getElementById("dropdownMenu");
+  const icon = document.querySelector(".dropdown-icon");
+  if (menu && menu.classList.contains("dropdown-open")) {
+    menu.classList.remove("dropdown-open");
+  }
+  if (icon && icon.classList.contains("rotate-up")) {
+    icon.classList.remove("rotate-up");
+  }
+};
+
+  // ===== POPUP PONTOS =====
+  function showPopup() {
+    if (!userLoggedIn) return;
+
+    const popup = document.getElementById('popup');
+    const popupMessage = document.getElementById('popupMessage');
+
+    const messages = [
+      "Parabéns! +20 pontos pela presença!",
+      "Você está indo muito bem! +20 pontos!",
+      "Ótimo! Continue assim! +20 pontos!",
+      "Mais 20 pontos pela sua dedicação!",
+      "Incrível! +20 pontos adicionados!"
+    ];
+
+    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+    popupMessage.innerText = randomMsg;
+
+    popup.style.display = 'block';
+    popup.classList.remove('fade-out');
+    popup.classList.add('show');
+
+    let hideTimeout = setTimeout(() => {
+      popup.classList.add('fade-out');
+      setTimeout(() => {
+        popup.style.display = 'none';
+        popup.classList.remove('show');
+      }, 500);
+    }, 7000);
+
+    popup.onclick = () => {
+      clearTimeout(hideTimeout);
+      popup.style.display = 'none';
+      popup.classList.remove('show');
+
+      score += 300;
+
+      const scoreText = document.querySelector('.score');
+      const max = 20000;
+
+      if (scoreText) scoreText.innerText = `${score.toLocaleString('pt-BR')} / ${max.toLocaleString('pt-BR')}`;
+      const percent = Math.min((score / max) * 100, 100);
+      const progressFill = document.querySelector('.progress-fill');
+      if (progressFill) progressFill.style.width = percent + '%';
+    };
+  }
+
+  // ===== PARALLAX FINANCE CARDS =====
+  const cards = document.querySelectorAll(".finance-card");
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * 25;
+      const rotateY = ((x - centerX) / centerX) * 25;
+
+      card.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.08)`;
+      card.style.boxShadow = `${-rotateY * 2}px ${rotateX * 2}px 40px rgba(0, 0, 0, 0.4)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      card.style.boxShadow = "0 0 20px rgba(0, 0, 0, 0.4)";
+    });
+  });
+  
+    const startNowContainer = document.getElementById("startNowContainer");
+
+    if (startNowSection && startNowContainer) {
+      startNowSection.addEventListener("mousemove", (e) => {
+        const rect = startNowSection.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * 10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        startNowContainer.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+
+      startNowSection.addEventListener("mouseleave", () => {
+        startNowContainer.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    }
+
+
+  // ===== MENU RESPONSIVO: TROCAR ENTRE PÁGINAS (CURSOS, HOME) =====
+  function hideAllPages() {
+    const hero = document.querySelector(".hero");
+    const testimonial = document.querySelector(".testimonial");
+    const eadPage = document.getElementById("eadPage");
+    const unabrapp = document.querySelector(".unabrapp-section");
+    const startNowTitle = document.querySelector(".start-now-title");
+    const coursesPromo = document.querySelector(".courses-promo-section");
+    const ballShape = document.getElementById("ballShape");
+    const contactSection = document.getElementById("contactSection");
+    const faqSection = document.getElementById("faqSection");
+
+
+    if (hero) hero.style.display = "none";
+    if (testimonial) testimonial.style.display = "none";
+    if (cardSection) cardSection.style.display = "none";
+    if (eadPage) eadPage.style.display = "none";
+    if (unabrapp) unabrapp.style.display = "none";
+    if (startNowSection) startNowSection.style.display = "none";
+    if (startNowTitle) startNowTitle.style.display = "none";
+    if (coursesPromo) coursesPromo.style.display = "none";
+    if (ballShape) ballShape.style.display = "none";
+    if (contactSection) contactSection.style.display = "none";
+    if (faqSection) faqSection.style.display = "none";
+  }
+  window.hideAllPages = hideAllPages;
+
+  // Logo volta à home
+if (logo) {
+  logo.addEventListener("click", () => {
+    hideAllPages();
+    clearMenuSelection();
+      const hero = document.querySelector(".hero");
+      const testimonial = document.querySelector(".testimonial");
+      const unabrapp = document.querySelector(".unabrapp-section");
+      const startNowTitle = document.querySelector(".start-now-title");
+      const coursesPromo = document.querySelector(".courses-promo-section");
+      const ballShape = document.getElementById("ballShape");
+      const contactSection = document.getElementById("contactSection");
+
+      if (hero) hero.style.display = "flex";
+      if (testimonial) testimonial.style.display = "flex";
+      if (cardSection) cardSection.style.display = "block";
+      if (unabrapp) unabrapp.style.display = "block";
+      if (startNowSection) startNowSection.style.display = "flex";
+      if (startNowTitle) startNowTitle.style.display = "block";
+      if (coursesPromo) coursesPromo.style.display = "block";
+      if (ballShape) ballShape.style.display = "block";
+      if (contactSection) contactSection.style.display = "block";
+      if (faqSection) faqSection.style.display = "block";
+    });
+  }
+});
+
+const btnConhecaCursos = document.getElementById("btnConhecaCursos");
+if (btnConhecaCursos) {
+  btnConhecaCursos.addEventListener("click", () => {
+    hideAllPages();
+    document.getElementById("eadPage").style.display = "block";
+  });
+}
+
+const promoImg = document.querySelector(".promo-img");
+const promoContainer = document.querySelector(".promo-images");
+
+if (promoImg && promoContainer) {
+  promoContainer.addEventListener("mousemove", (e) => {
+    const rect = promoContainer.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = ((y - centerY) / centerY) * 20;
+    const rotateY = ((x - centerX) / centerX) * 20;
+
+    promoImg.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+  });
+
+  promoContainer.addEventListener("mouseleave", () => {
+    promoImg.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+  });
+}
+
+// ===== FUNCIONALIDADE DAS GAITAS (FAQ) =====
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach((question) => {
+  question.addEventListener('click', () => {
+    const item = question.closest('.faq-item');
+    item.classList.toggle('open');
+  });
+});
+
+document.getElementById("lockedCourse").addEventListener("click", function() {
+  alert("Você precisa estar vinculado a algum plano da Fundação Banrisul.\n\nClique aqui: https://www.fbss.org.br/v2025/QueroAderir.aspx#!\n\nE faça parte da maior entidade de previdência do sul do país.");
+});
+
+window.goToAvatar = () => {
+  hideAllPages();
+  closeDropdown();
+  const avatarSection = document.getElementById("avatarScreen");
+
+  if (avatarSection) {
+    avatarSection.innerHTML = `
+      <div style="display: flex; justify-content: flex-start; padding-left: 690px; margin-top: 50px;">
+        <div style="display: flex; align-items: flex-start; gap: 40px;">
+          <!-- COLUNA 1: HSV + Paleta -->
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <div id="colorPickerContainer" style="width: 230px;"></div>
+            <div id="skinTonePaletteContainer" class="palette-grid"></div>
+          </div>
+
+          <!-- COLUNA 2: Botões de partes -->
+          <div class="avatar-toolbar" style="margin: 0;">
+            <button class="avatar-btn"><img src="/icons/CORPO.png" alt="Corpo" style="width: 48px; height: 48px;" /></button>
+            <button class="avatar-btn"><img src="/icons/ROSTO.png" alt="Rosto" style="width: 42px; height: 42px;" /></button>
+            <button class="avatar-btn"><img src="/icons/OLHOS.png" alt="Olhos" style="width: 45px; height: 45px;" /></button>
+            <button class="avatar-btn"><img src="/icons/SOBRANCELHA.png" alt="Sobrancelha" style="width: 45px; height: 45px;" /></button>
+            <button class="avatar-btn"><img src="/icons/BOCA.png" alt="Boca" style="width: 45px; height: 45px;" /></button>
+            <button class="avatar-btn"><img src="/icons/CABELO.png" alt="Cabelo" style="width: 40px; height: 40px;" /></button>
+            <button class="avatar-btn"><img src="/icons/CAMISA.png" alt="Camisa" style="width: 40px; height: 40px;" /></button>
+            <button class="avatar-btn"><img src="/icons/CALÇA.png" alt="Calça" style="width: 40px; height: 40px;" /></button>
+            <button class="avatar-btn"><img src="/icons/TENIS.png" alt="Tênis" style="width: 36px; height: 36px;" /></button>
+            <button class="avatar-btn"><img src="/icons/OCULOS.png" alt="Óculos" style="width: 42px; height: 42px;" /></button>
+            <button class="avatar-btn avatar-btn-large avatar-btn-montanha">
+              <img src="/icons/MONTANHA.png" alt="Montanha" style="width: 70px; height: 70px;" />
+            </button>
+          </div>
+
+          <!-- COLUNA 3: Opções -->
+          <div id="optionContainer" class="option-container" style="margin-top: 20px; margin-left: 5px;"></div>
+        </div>
+      </div>
+
+<div id="captureBox" class="no-print" style="
+  position:absolute;
+  left:265px;
+  top:165px;
+  width:180px;
+  height:200px;
+  background: transparent;
+  border-radius:14px;
+  pointer-events:none;
+  z-index:1;
+"></div>
+
+
+    `;
+
+    // helper para baixar um Blob como arquivo
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+setTimeout(() => {
+  const saveBtn = document.getElementById("saveAvatarBtn");
+  if (!saveBtn) return;
+
+  saveBtn.addEventListener("click", async () => {
+    const container = document.getElementById("avatarScreen");
+    const box = document.getElementById("captureBox");
+    if (!container || !box) return;
+
+    // Medidas do recorte ANTES de mexer no DOM
+    const SCALE = 4; // resolução mais nítida
+    const cropX = box.offsetLeft;
+    const cropY = box.offsetTop;
+    const cropW = box.clientWidth;
+    const cropH = box.clientHeight;
+
+    // Tira o captureBox do DOM para não aparecer no print
+    const parent = box.parentNode;
+    const placeholder = document.createComment("captureBox placeholder");
+    parent.replaceChild(placeholder, box);
+
+    try {
+      // Renderiza tudo, ignorando qualquer .no-print por segurança
+      const fullCanvas = await html2canvas(container, {
+        backgroundColor: null,
+        useCORS: true,
+        allowTaint: false,
+        foreignObjectRendering: true, // <- faz o html2canvas rasterizar SVG inline corretamente
+        scale: SCALE,
+        ignoreElements: (el) => el.classList && el.classList.contains("no-print")
+      });
+
+      // Recorte da região
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width  = Math.round(cropW * SCALE);
+      cropCanvas.height = Math.round(cropH * SCALE);
+      const ctx = cropCanvas.getContext("2d");
+
+      ctx.drawImage(
+        fullCanvas,
+        Math.round(cropX * SCALE), Math.round(cropY * SCALE),
+        Math.round(cropW * SCALE), Math.round(cropH * SCALE),
+        0, 0,
+        Math.round(cropW * SCALE), Math.round(cropH * SCALE)
+      );
+
+      const dataURL = cropCanvas.toDataURL("image/png");
+
+      // Atualiza a bolinha do perfil
+      const avatarImg = document.querySelector(".avatar");
+      if (avatarImg) {
+        avatarImg.src = dataURL;
+        avatarImg.style.objectFit = "cover";
+        avatarImg.style.objectPosition = "center";
+      }
+
+      // 🔹 Código de download removido — não salva mais o arquivo no computador
+    } catch (e) {
+      console.error("Erro ao salvar avatar:", e);
+      alert("Erro ao salvar avatar. Veja o console.");
+    } finally {
+      // Reinsere o captureBox no mesmo lugar
+      if (placeholder.parentNode) {
+        placeholder.parentNode.replaceChild(box, placeholder);
+      }
+    }
+  });
+}, 500);
+
+
+// Adicione esse trecho ao final da função goToAvatar(), após carregar os botões
+
+let avatarBtns;
+let avatarParts;
+
+setTimeout(() => {
+  avatarBtns = document.querySelectorAll(".avatar-btn");
+  avatarParts = Object.keys(partOptions);
+
+  avatarBtns.forEach((btn, index) => {
+    const part = avatarParts[index];
+    if (part !== "corpo") {
+      btn.disabled = true;
+      btn.style.opacity = "0.4";
+      btn.style.cursor = "not-allowed";
+    } else {
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.style.cursor = "pointer";
+    }
+  });
+}, 200); // aguarda carregamento completo da interface
+
+// Atualize a função placePart para desbloquear
+const originalPlacePart = placePart;
+window.placePart = function(part, idx) {
+  originalPlacePart(part, idx);
+
+  if (part === "corpo") {
+    desbloquearParte("rosto");
+  } else if (part === "rosto") {
+    avatarParts.forEach(p => desbloquearParte(p));
+  }
+};
+
+function desbloquearParte(part) {
+  if (!avatarParts || !avatarBtns) return;
+  const index = avatarParts.indexOf(part);
+  if (index >= 0) {
+    const btn = avatarBtns[index];
+    if (btn && btn.disabled) {
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.style.cursor = "pointer";
+    }
+  }
+}
+
+    // Adiciona botão salvar
+    avatarSection.innerHTML += `
+      <button id="saveAvatarBtn" class="btn-green" disabled
+        style="
+          position: absolute;
+          top: 140px;
+          right: 60px;
+          z-index: 100;
+          opacity: 0.5;
+          cursor: not-allowed;
+          padding: 12px 28px;
+          border-radius: 30px;
+          font-size: 16px;
+          font-weight: bold;
+        ">
+        Salvar Avatar
+      </button>
+    `;
+
+    avatarSection.style.display = "block";
+
+    // Carrega HSV se não estiver carregado
+    if (typeof iro === "undefined") {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@jaames/iro@5";
+      script.onload = () => initColorPicker();
+      document.body.appendChild(script);
+    } else {
+      initColorPicker();
+    }
+
+    // HSV Init
+    function initColorPicker() {
+      const colorPicker = new iro.ColorPicker("#colorPickerContainer", {
+        width: 230,
+        color: "#ff0000",
+      });
+
+      colorPicker.on("color:change", function (color) {
+        if (!selectedPart) return;
+        const partsToColor = (selectedPart === "corpo") ? ["corpo", "rosto", "verso"]
+                          : (selectedPart === "rosto") ? ["rosto", "corpo", "verso"]
+                          : [selectedPart];
+
+        partsToColor.forEach(part => {
+          const partElement = document.getElementById(`part-${part}`);
+          if (partElement) {
+            partElement.querySelectorAll("*").forEach(el => {
+              el.setAttribute("fill", color.hexString);
+            });
+          }
+        });
+      });
+    }
+
+    // Clique nos botões de parte
+    const avatarButtons = document.querySelectorAll(".avatar-btn");
+    avatarButtons.forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".avatar-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const parts = Object.keys(partOptions);
+        if (parts[index]) {
+          renderOptions(parts[index]);
+        }
+      });
+    });
+  }
+}
+
+// Adicione ao final do seu script JS
+
+const partOptions = {
+  corpo: 2,
+  rosto: 1,
+  olhos: 4,
+  sobrancelha: 4,
+  boca: 4,
+  cabelo: 6,
+  camisa: 10,
+  calca: 5,
+  tenis: 2,
+  oculos: 8,
+  montanha: 2
+};
+
+let selectedPart = null;
+
+let selectedParts = {
+  corpo: false,
+  rosto: false,
+  olhos: false,
+  sobrancelha: false
+};
+
+function renderOptions(part) {
+  selectedPart = part;
+  const container = document.getElementById("optionContainer");
+  container.innerHTML = "";
+
+  const hsvContainer = document.getElementById("colorPickerContainer");
+
+  // Lista de partes que devem desativar o HSV
+  const disableHSVParts = ["boca", "camisa", "calca", "tenis", "montanha"];
+
+const skinToneContainer = document.getElementById("skinTonePaletteContainer");
+
+if (part === "corpo" || part === "rosto") {
+  hsvContainer.style.opacity = "0.5";
+  hsvContainer.style.pointerEvents = "none";
+  skinToneContainer.classList.add("show");
+  renderSkinPalette(part);
+} else {
+  hsvContainer.style.opacity = disableHSVParts.includes(part) ? "0.5" : "1";
+  hsvContainer.style.pointerEvents = disableHSVParts.includes(part) ? "none" : "auto";
+  skinToneContainer.classList.remove("show");
+}
+
+
+  for (let i = 1; i <= partOptions[part]; i++) {
+    const btn = document.createElement("button");
+    const ext = ['calca', 'tenis', 'montanha'].includes(part) ? 'png' : 'svg';
+btn.innerHTML = `<img src="/avatar_parts/${part}_${i}.${ext}" alt="${part} ${i}" style="width:130px;height:130px;">`;
+    btn.style.borderRadius = "16px";
+    btn.style.background = "#fff";
+    btn.style.cursor = "pointer";
+    btn.style.padding = "6px";
+    btn.style.width = "140px";
+    btn.style.height = "140px";
+    btn.style.border = "none";
+    btn.style.boxShadow = "none";
+    btn.style.outline = "none";
+    btn.onclick = () => placePart(part, i);
+    container.appendChild(btn);
+  }
+}
+
+// Estilos personalizados para cada parte do avatar
+// Use a chave no formato `${parte}_${índice}`
+// Ajuste individual de posição (left, top) e tamanho (width)
+
+const avatarStyles = {
+  // MONTANHAS (fundo)
+  montanha_1: { left: "0", top: "0", width: "100%", zIndex: 0 },
+  montanha_2: { left: "0", top: "0", width: "100%", zIndex: 0 },
+
+  // CORPOS
+  corpo_1: { left: "80px", top: "280px", width: "550px", zIndex: 6 },
+  corpo_2: { left: "80px", top: "280px", width: "550px", zIndex: 6 },
+  corpo_3: { left: "80px", top: "280px", width: "550px", zIndex: 6 },
+
+  // CALÇA
+  calca_1: { left: "217.8px", top: "460px", width: "274px", zIndex: 7 },
+  calca_2: { left: "201px", top: "470px", width: "308px", zIndex: 8 },
+  calca_3: { left: "199.5px", top: "440px", width: "312px", zIndex: 10 },
+  calca_4: { left: "187px", top: "421px", width: "335px", zIndex: 10 },
+  calca_5: { left: "189px", top: "352px", width: "330px", zIndex: 10 },
+
+  // TÊNIS
+  tenis_1: { left: "220px", top: "635px", width: "267px", zIndex: 11 },
+  tenis_2: { left: "215px", top: "625px", width: "277px", zIndex: 7 },
+
+  // CAMISA
+  camisa_1: { left: "233px", top: "283px", width: "248px", zIndex: 9 },
+  camisa_2: { left: "208px", top: "288px", width: "290px", zIndex: 9 },
+  camisa_3: { left: "205.3px", top: "262.5px", width: "302px", zIndex: 9 },
+  camisa_4: { left: "197.4px", top: "281px", width: "316px", zIndex: 9 },
+  camisa_5: { left: "208px", top: "288px", width: "290px", zIndex: 9 },
+  camisa_6: { left: "205.3px", top: "262.5px", width: "302px", zIndex: 9 },
+  camisa_7: { left: "197.4px", top: "281px", width: "316px", zIndex: 9 },
+  camisa_8: { left: "208px", top: "288px", width: "290px", zIndex: 9 },
+  camisa_9: { left: "205.3px", top: "262.5px", width: "302px", zIndex: 9 },
+  camisa_10: { left: "197.4px", top: "281px", width: "316px", zIndex: 9 },
+
+  // ROSTO
+  rosto_1: { left: "285px", top: "185px", width: "130px", zIndex: 3 },
+
+  // SOBRANCELHAS
+  sobrancelha_1: { left: "317px", top: "185px", width: "65px", zIndex: 4 },
+  sobrancelha_2: { left: "317px", top: "185px", width: "65px", zIndex: 4 },
+  sobrancelha_3: { left: "317px", top: "189px", width: "65px", zIndex: 4 },
+  sobrancelha_4: { left: "318px", top: "190px", width: "65px", zIndex: 4 },
+
+  // OLHOS
+  olhos_1: { left: "309px", top: "205px", width: "83px", zIndex: 7 },
+  olhos_2: { left: "312px", top: "207px", width: "78px", zIndex: 7 },
+  olhos_3: { left: "312px", top: "212px", width: "75px", zIndex: 7 },
+  olhos_4: { left: "312px", top: "214px", width: "75px", zIndex: 7 },
+
+  // BOCA
+  boca_1: { left: "328px", top: "259px", width: "42px", zIndex: 99999 },
+  boca_2: { left: "302px", top: "230px", width: "100px", zIndex: 99999 },
+  boca_3: { left: "302px", top: "230px", width: "100px", zIndex: 99999 },
+  boca_4: { left: "298px", top: "236px", width: "85px", zIndex: 99999 },
+
+  // CABELO
+  cabelo_1: { left: "260px", top: "125px", width: "180px", zIndex: 5 },
+  cabelo_2: { left: "250px", top: "130px", width: "180px", zIndex: 5 },
+  cabelo_3: { left: "222px", top: "147.6px", width: "251px", zIndex: 5 },
+  cabelo_4: { left: "199px", top: "139.5px", width: "318px", zIndex: 5 },
+  cabelo_5: { left: "238px", top: "130px", width: "230px", zIndex: 5 },
+  cabelo_6: { left: "246px", top: "117px", width: "200px", zIndex: 5 },
+
+  // ÓCULOS
+  oculos_1: { left: "290px", top: "188px", width: "120px", zIndex: 10 },
+  oculos_2: { left: "290px", top: "188px", width: "120px", zIndex: 10 },
+  oculos_3: { left: "290px", top: "192px", width: "120px", zIndex: 10 },
+  oculos_4: { left: "134px", top: "104px", width: "145px", zIndex: 10 },
+  oculos_5: { left: "130px", top: "100px", width: "150px", zIndex: 10 },
+  oculos_6: { left: "130px", top: "100px", width: "150px", zIndex: 10 },
+  oculos_7: { left: "130px", top: "100px", width: "150px", zIndex: 10 },
+  oculos_8: { left: "130px", top: "100px", width: "150px", zIndex: 10 },
+};
+
+function placePart(part, idx) {
+  // Remove parte anterior do mesmo tipo, se existir
+  const existing = document.getElementById(`part-${part}`);
+  if (existing) existing.remove();
+
+  const container = document.getElementById("avatarScreen");
+
+  const key = `${part}_${idx}`;
+  const style = avatarStyles[key] || { left: "120px", top: "100px", width: "300px", zIndex: 1 };
+
+if (['calca', 'tenis', 'montanha'].includes(part)) {
+  // PNG
+  const img = document.createElement("img");
+  img.src = `/avatar_parts/${part}_${idx}.png`;
+  img.crossOrigin = "anonymous"; // 👈 importante p/ html2canvas pegar a imagem
+  img.id = `part-${part}`;
+  img.style.position = "absolute";
+  img.style.left = style.left;
+  img.style.top = style.top;
+  img.style.width = style.width;
+  img.style.zIndex = style.zIndex;
+  img.style.pointerEvents = "none";
+  container.appendChild(img);
+} else {
+  // SVG inline
+  fetch(`/avatar_parts/${part}_${idx}.svg`)
+    .then(response => response.text())
+    .then(svgText => {
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = svgText;
+      const svg = wrapper.querySelector("svg");
+
+      svg.id = `part-${part}`;
+      svg.dataset.key = key;
+      svg.classList.add("color-part");
+      svg.style.position = "absolute";
+      svg.style.left = style.left;
+      svg.style.top = style.top;
+      svg.style.width = style.width;
+      svg.style.zIndex = style.zIndex;
+      svg.style.pointerEvents = "none";
+
+// Não remova os fills; o HSV vai sobrescrever com setAttribute('fill', ...)
+svg.setAttribute("xmlns", "http://www.w3.org/2000/svg"); // garante namespace para renderização
+
+      container.appendChild(svg);
+    });
+}
+
+  if (selectedParts.hasOwnProperty(part)) {
+    selectedParts[part] = true;
+    checkAvatarCompletion();
+  }
+}
+
+
+function checkAvatarCompletion() {
+  const allSelected = Object.values(selectedParts).every(Boolean);
+  const btn = document.getElementById("saveAvatarBtn");
+  if (btn) {
+    btn.disabled = !allSelected;
+    btn.style.opacity = allSelected ? "1" : "0.5";
+    btn.style.cursor = allSelected ? "pointer" : "not-allowed";
+  }
+}
+
+// Modificar os botões para acionar renderOptions
+const avatarButtons = document.querySelectorAll(".avatar-btn");
+avatarButtons.forEach((btn, index) => {
+  const parts = Object.keys(partOptions);
+  if (parts[index]) {
+    btn.addEventListener("click", () => {
+      renderOptions(parts[index]);
+    });
+  }
+});
+
+function renderSkinPalette(part) {
+  const container = document.getElementById("skinTonePaletteContainer");
+  container.innerHTML = "";
+
+  skinTonePalette.forEach(color => {
+    const hex = document.createElement("div");
+    hex.style.width = "38px";
+    hex.style.height = "34px";
+    hex.style.clipPath = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
+    hex.style.background = color;
+    hex.style.cursor = "pointer";
+    hex.style.boxShadow = "0 4px 6px rgba(0,0,0,0.3)";
+    hex.style.transition = "transform 0.2s ease";
+    hex.onmouseenter = () => hex.style.transform = "scale(1.05)";
+    hex.onmouseleave = () => hex.style.transform = "scale(1)";
+
+    hex.onclick = () => {
+      const partsToColor = ["corpo", "rosto", "verso"];
+      partsToColor.forEach(partName => {
+        const el = document.getElementById(`part-${partName}`);
+        if (el) {
+          el.querySelectorAll("*").forEach(child => {
+            child.setAttribute("fill", color);
+          });
+        }
+      });
+    };
+
+    container.appendChild(hex);
+  });
+}
+
+
+const skinTonePalette = [
+  "#fbc3b5", "#ecb18e", "#e2a88a", "#996753",
+  "#804c3e", "#5b2217", "#2c110d"
+];
+
+// ===== TILT 3D NA HERO (somente quando o mouse está SOBRE a imagem) =====
+(function initHeroTilt(){
+  const img = document.querySelector('.hero .hero-media');
+  if (!img) return;
+
+  const MAX   = 18;
+  const SCALE = 1.04;
+
+  const isCoarse = matchMedia('(pointer:coarse)').matches; // evita em touch
+  if (isCoarse) return;
+
+  let frame;
+  function onMove(e){
+    const r  = img.getBoundingClientRect();
+    const x  = e.clientX - r.left;
+    const y  = e.clientY - r.top;
+    const rx = ((y - r.height/2) / (r.height/2)) * -MAX;
+    const ry = ((x - r.width/2)  / (r.width/2))  *  MAX;
+
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(()=>{
+      img.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(${SCALE})`;
+    });
+  }
+
+  img.addEventListener('mousemove', onMove);
+  img.addEventListener('mouseleave', () => {
+    cancelAnimationFrame(frame);
+    img.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+  });
+})();
+
+
+const underline = document.createElement('div');
+underline.classList.add('menu-underline');
+document.querySelector('.menu').appendChild(underline);
+
+function updateUnderline(el) {
+  const rect = el.getBoundingClientRect();
+  const containerRect = el.parentElement.getBoundingClientRect();
+
+  underline.style.width = `${rect.width}px`;
+  underline.style.left = `${el.offsetLeft}px`;
+}
+
+const menuItems = document.querySelectorAll('.menu-link');
+menuItems.forEach(item => {
+  item.addEventListener('click', () => {
+    updateUnderline(item);
+  });
+});
+
+// Inicializa na primeira aba
+updateUnderline(document.querySelector('.menu-link.active'));
+
+// 1) Garante IDs únicos nos cards da página EAD (usa o título dos cards)
+(function indexEadCourses(){
+  const map = {
+    '+Futuro': 'course-futuro',
+    'Educação Financeira': 'course-educacao-financeira',
+    'Previdência na Prática': 'course-previdencia-pratica',
+    'Planejamento de Vida': 'course-planejamento-vida',
+    'ESG Essencial': 'course-esg-essencial',
+    'Empreendedorismo Sustentável': 'course-empreendedorismo',
+    'Introdução aos Investimentos': 'course-intro-investimentos'
+  };
+  document.querySelectorAll('#eadPage .course-card').forEach(card=>{
+    const t = card.querySelector('h3')?.textContent.trim();
+    if(map[t]) card.id = map[t];
+  });
+})();
+
+// 2) Links do catálogo -> abre EAD e rola até o curso
+document.querySelectorAll('.catalog-link').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const target = a.dataset.target;    // ex: "course-previdencia-pratica"
+    hideAllPages();
+    const ead = document.getElementById('eadPage');
+    ead.style.display = 'block';
+    requestAnimationFrame(()=>{
+      const el = document.getElementById(target);
+      if(el){
+        el.scrollIntoView({behavior:'smooth', block:'center'});
+        el.classList.add('pulse-highlight');
+        setTimeout(()=>el.classList.remove('pulse-highlight'), 1200);
+      }
+    });
+  });
+});
+
+const burger    = document.getElementById('burger');
+const navCenter = document.getElementById('navMobile'); // <-- antes era .querySelector('.navbar-center')
+const overlay   = document.getElementById('navOverlay');
+const closeBtn  = document.getElementById('drawerClose');
+
+function openDrawer(){
+  navCenter.classList.add('open');
+  overlay.classList.add('show');
+  burger.setAttribute('aria-expanded','true');
+  navCenter.setAttribute('aria-hidden','false');
+}
+function closeDrawer(){
+  navCenter.classList.remove('open');
+  overlay.classList.remove('show');
+  burger.setAttribute('aria-expanded','false');
+  navCenter.setAttribute('aria-hidden','true');
+}
+
+burger.addEventListener('click', () =>
+  navCenter.classList.contains('open') ? closeDrawer() : openDrawer()
+);
+closeBtn.addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+document.querySelectorAll('.menu-link').forEach(a => a.addEventListener('click', closeDrawer));
+</script>
+
+<script>
+  const video = document.getElementById("heroVideo");
+  let forward = true;
+
+  video.addEventListener("ended", () => {
+    if (forward) {
+      // Quando chega no final, inverte para trás
+      forward = false;
+      video.playbackRate = -1;
+      video.currentTime = video.duration - 0.01; // quase no fim
+      video.play();
+    } else {
+      // Quando chega no início, volta para frente
+      forward = true;
+      video.playbackRate = 1;
+      video.currentTime = 0;
+      video.play();
+    }
+  });
+
+document.querySelectorAll('.scroll-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector('.features-container');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+  const loginButtons = document.querySelectorAll('.navbar-login-text, .btn-login');
+  const modal = document.getElementById('loginModal');
+  const closeBtn = document.getElementById('closeModal');
+
+  // Abre modal ao clicar em "Entrar" ou "Cadastre-se"
+  loginButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+  });
+
+  // Fecha modal ao clicar no "X"
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  // Fecha ao clicar fora do conteúdo
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+
+  // Pega elementos
+  const openButtons = document.querySelectorAll(".btn-login"); // todos os botões "Cadastre-se"
+  const modal = document.querySelector(".modal-overlay");
+  const closeBtn = document.querySelector(".close-btn");
+
+  // Abrir modal ao clicar em qualquer botão "Cadastre-se"
+  openButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      modal.style.display = "flex";
+    });
+  });
+
+  // Fechar modal ao clicar no "X"
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+  }
+
+  // Fechar modal ao clicar fora do conteúdo
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+
+
+
+</script>
+
+
+</body>
+</html>
